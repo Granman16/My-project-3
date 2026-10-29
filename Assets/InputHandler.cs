@@ -26,5 +26,7 @@ public class InputHandler : MonoBehaviour
         MoveInput = moveAction.ReadValue<Vector2>();
         jumpInput = jumpAction.WasPressedThisFrame();
 
+
+
     }
 }
