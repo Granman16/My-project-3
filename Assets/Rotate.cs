@@ -20,7 +20,7 @@ public class Rotate : MonoBehaviour
                 rb.linearVelocity.x ,
                 0f,
                 rb.linearVelocity.z
-            );
+            );   //vector pointing in direction of movement.
 
            // if (direction.sqrMagnitude > 0.01f)
             {
