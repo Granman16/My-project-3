@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         movementHandler = GetComponent<InputHandler>();
         jumpHandler = GetComponent<InputHandler>();
+        Quaternion currentRotation = rb.rotation;
     }
 
     // Update is called once per frame
@@ -33,23 +34,15 @@ public class PlayerMovement : MonoBehaviour
             jumpForce = 10f;
         }
         else { jumpForce = 0; }
-        //if (Physics.Raycast(transform.position, Vector3.down, out hit, 2f))
-        //{
-            //Vector3 groundNormal = hit.normal;
-        //}
+       
+        rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + jumpForce, direction.y * speed * 0.6f);
 
 
-        //deltaX = speed * direction.x * Time.fixedDeltaTime;
-        //deltaZ = speed * direction.y * Time.fixedDeltaTime;
+        if (direction.sqrMagnitude > 0.7)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y));
 
-
-        //deltaY = -(hit.normal.x * deltaX + hit.normal.z * deltaZ) / hit.normal.y;
-
-
-        //rb.linearVelocity = new Vector3(rb.linearVelocity.x, 10f, rb.linearVelocity.z);
-        rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + jumpForce, direction.y * speed * 0.6f); 
-
-
-
+            rb.MoveRotation(targetRotation);
+        }
     }
 }
