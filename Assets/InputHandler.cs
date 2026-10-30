@@ -7,8 +7,11 @@ public class InputHandler : MonoBehaviour
     InputAction jumpAction;
     InputAction pushAction;
 
+    InputAction interaction;
+
     public Vector2 MoveInput { get; private set; }
     public bool jumpInput;
+    public bool interactInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,6 +20,7 @@ public class InputHandler : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         jumpAction = InputSystem.actions.FindAction("Jump");
         pushAction = InputSystem.actions.FindAction("Push");
+        interaction = InputSystem.actions.FindAction("Interact");
 
         Debug.Log("Move enabled: " + moveAction.enabled);
 
@@ -29,6 +33,8 @@ public class InputHandler : MonoBehaviour
         jumpInput = jumpAction.WasPressedThisFrame();
 
         MoveInput = moveAction.ReadValue<Vector2>();
+
+        interactInput = interaction.WasPressedThisFrame();
 
         //Debug.Log("MoveInput: " + MoveInput);
 

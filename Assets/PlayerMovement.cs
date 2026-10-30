@@ -4,21 +4,20 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public float Speed { get; private set; } = 4.0f;
-    float jumpForce = 0;
+    float verticalMovement = 0f;
+    [SerializeField] float jumpforce = 0f;
     //float deltaY;
     //float deltaX;
     //float deltaZ;
 
     Rigidbody rb;
     InputHandler movementHandler;
-    InputHandler jumpHandler;
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         movementHandler = GetComponent<InputHandler>();
-        jumpHandler = GetComponent<InputHandler>();
 
     }
 
@@ -31,11 +30,11 @@ public class PlayerMovement : MonoBehaviour
         
         if (jumping)
         {
-            jumpForce = 10f;
+            verticalMovement = jumpforce;
         }
-        else { jumpForce = 0; }
+        else { verticalMovement = 0; }
        
-        rb.linearVelocity = new Vector3(Speed * direction.x, rb.linearVelocity.y + jumpForce, direction.y * Speed * 0.6f);
+        rb.linearVelocity = new Vector3(Speed * direction.x, rb.linearVelocity.y + verticalMovement, direction.y * Speed * 0.6f);
 
 
         if (direction.sqrMagnitude > 0.7)
