@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    float speed = 4.0f;
+    public float Speed { get; private set; } = 4.0f;
     float jumpForce = 0;
     //float deltaY;
     //float deltaX;
@@ -19,7 +19,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         movementHandler = GetComponent<InputHandler>();
         jumpHandler = GetComponent<InputHandler>();
-        Quaternion currentRotation = rb.rotation;
+
     }
 
     // Update is called once per frame
@@ -35,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else { jumpForce = 0; }
        
-        rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + jumpForce, direction.y * speed * 0.6f);
+        rb.linearVelocity = new Vector3(Speed * direction.x, rb.linearVelocity.y + jumpForce, direction.y * Speed * 0.6f);
 
 
         if (direction.sqrMagnitude > 0.7)

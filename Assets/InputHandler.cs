@@ -13,11 +13,13 @@ public class InputHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
 
         moveAction = InputSystem.actions.FindAction("Move");
         jumpAction = InputSystem.actions.FindAction("Jump");
         pushAction = InputSystem.actions.FindAction("Push");
+
+        Debug.Log("Move enabled: " + moveAction.enabled);
+
     }
 
     // Update is called once per frame
@@ -26,7 +28,9 @@ public class InputHandler : MonoBehaviour
         MoveInput = moveAction.ReadValue<Vector2>();
         jumpInput = jumpAction.WasPressedThisFrame();
 
+        MoveInput = moveAction.ReadValue<Vector2>();
 
+        //Debug.Log("MoveInput: " + MoveInput);
 
     }
 }
