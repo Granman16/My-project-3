@@ -10,12 +10,11 @@ public class moveObjectbyTrigger : MonoBehaviour
 
 
     float animationTime = 4f;
-    bool eventActive;
-    bool trigger = false;
+    bool eventActive = false;
 
-    public void Trigger()
+    public void EvenActive()
     {
-        eventActive = true;
+        eventActive = !eventActive;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,8 +26,6 @@ public class moveObjectbyTrigger : MonoBehaviour
         positionalOffset = new Vector3(0f, -10f, 0f);
         offsetPosition = initialPosition + positionalOffset;
         transform.position = offsetPosition;
-
-        eventActive = false;
     }
 
     // Update is called once per frame

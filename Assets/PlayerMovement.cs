@@ -1,9 +1,13 @@
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float Speed { get; private set; } = 4.0f;
+    Collider playerCollider;
+    float groundCheckDistance;
+
+    [SerializeField] float speed = 4.0f;
     float verticalMovement = 0f;
     [SerializeField] float jumpforce = 0f;
     //float deltaY;
@@ -12,6 +16,9 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody rb;
     InputHandler movementHandler;
+
+    Vector2 direction;
+    bool jumping;
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,22 +26,32 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         movementHandler = GetComponent<InputHandler>();
 
+        playerCollider = GetComponent<Collider>();
+
     }
+
+    void Update()
+    {
+        if (jumping == false)
+        { jumping = movementHandler.jumpInput; }
+    }
+
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        //RaycastHit hit;
-        Vector2 direction = movementHandler.MoveInput;
-        bool jumping = movementHandler.jumpInput;
-        
-        if (jumping)
+        direction = movementHandler.MoveInput;
+
+        if (jumping && isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.1f))
         {
-            verticalMovement = jumpforce;
+            verticalMovement += jumpforce;
         }
         else { verticalMovement = 0; }
-       
-        rb.linearVelocity = new Vector3(Speed * direction.x, rb.linearVelocity.y + verticalMovement, direction.y * Speed * 0.6f);
+        jumping = false;
+
+
+
+        rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + verticalMovement, direction.y * speed * 0.6f);
 
 
         if (direction.sqrMagnitude > 0.7)
@@ -43,5 +60,20 @@ public class PlayerMovement : MonoBehaviour
 
             rb.MoveRotation(targetRotation);
         }
+
+        
+    }
+
+    bool isGrounded(Transform T, float dist)
+    {
+        bool grounded = false;
+        RaycastHit hit;
+        if (Physics.Raycast(T.position, Vector3.down, out hit, dist))
+        {
+            float angle = Vector3.Angle(hit.normal, Vector3.up);
+            grounded = angle <= 30;
+        }
+
+        return grounded;
     }
 }
