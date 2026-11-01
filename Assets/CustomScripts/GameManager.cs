@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int PlayerHealth{get; set; }
+    public int PlayerHealth { get; set; } = 20;
 
     public static GameManager Instance { get; private set; }
 
@@ -36,5 +36,22 @@ public class GameManager : MonoBehaviour
 
     }
 
-    
+    public void TakeDamage(int change)
+    {
+        if (PlayerHealth - change > 0) { PlayerHealth -= change; }
+        else {  Die(); }
+    }
+    public void Heal(int change)
+    {
+        if (PlayerHealth + change < 20) { PlayerHealth += change; }
+        else { PlayerHealth += change; }
+    }
+
+    private void Die()
+    {
+        SceneManager.LoadScene("Level1");
+        PlayerHealth = 20;
+    }
+
+
 }

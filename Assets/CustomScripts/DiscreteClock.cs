@@ -7,23 +7,23 @@ public class DiscreteClock: MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
 
-    public void Initialize(float i)
+    public DiscreteClock(float i)
     {
-        intervalLen = i;
+        intervalLength = i;
         start = Time.time;
         intervals = 0;
     }
 
     float start;
 
-    int intervalLen;
+    float intervalLength;
     int intervals = 0;
 
 
     // Update is called once per frame
-    bool DiscreteClockTrigger()
+    public bool trigger()
     {
-        if (Time.time >= start + intervalLen * (intervals + 1))
+        if (Time.time >= start + intervalLength * (intervals + 1))
         {
             intervals++;
             return true;
