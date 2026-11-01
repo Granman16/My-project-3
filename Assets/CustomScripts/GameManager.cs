@@ -4,12 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public static int health = 20;
+    public int PlayerHealth{get; set; }
 
     public static GameManager Instance { get; private set; }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-
+    /*[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] 
     static void Initialize()
     {
         if (Instance != null)
@@ -17,7 +16,7 @@ public class GameManager : MonoBehaviour
 
         GameObject managerObject = new GameObject("GameManager");
         managerObject.AddComponent<GameManager>();
-    }
+    }*/
 
     void Awake()
     {
@@ -28,14 +27,14 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
     }
 
-    void update()
+    void Pause()
     {
-        //if healthv
+        if (Time.timeScale == 0f) { Time.timeScale = 1f; }
+        else {Time.timeScale = 0f; }
+
     }
 
-    
     
 }

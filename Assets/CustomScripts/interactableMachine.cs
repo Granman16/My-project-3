@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class interactableMachine : MonoBehaviour
 {
@@ -9,7 +10,9 @@ public class interactableMachine : MonoBehaviour
     bool inProximity;
     InputHandler machineHandler;
     Collider presentCollider;
+    
     TextMeshProUGUI popUp;
+    [SerializeField] string popUpText;
 
     [SerializeField] moveObjectbyTrigger subject;
 
@@ -42,7 +45,9 @@ public class interactableMachine : MonoBehaviour
 
     void Start()
     {
-        popUp = GetComponentInChildren<TextMeshProUGUI>(true);
+        popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
+        popUp.text = popUpText;
+        Debug.Log("Text:" + popUp);
         popUp.enabled = false;
 
     }
