@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: aa22e9c4ad992e44ab1bf741f4af41a9
+guid: 909d0d232b827884dbeb059fbb7fb831
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
   externalObjects: {}
   materials:
-    materialImportMode: 1
-    materialName: 1
+    materialImportMode: 2
+    materialName: 0
     materialSearch: 1
     materialLocation: 1
     searchTexturesGlobally: 0

@@ -57,6 +57,7 @@ public class interactableMachine : MonoBehaviour
         if (inProximity && machineHandler.interactInput)
         {
             subject.EvenActive();
+
         }
     }
        
