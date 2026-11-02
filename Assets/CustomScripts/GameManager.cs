@@ -1,4 +1,8 @@
-﻿using UnityEngine;
+﻿using NUnit.Framework;
+using System.Collections.Generic;
+using System.Globalization;
+using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 
@@ -8,15 +12,7 @@ public class GameManager : MonoBehaviour
 
     public static GameManager Instance { get; private set; }
 
-    /*[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] 
-    static void Initialize()
-    {
-        if (Instance != null)
-            return;
-
-        GameObject managerObject = new GameObject("GameManager");
-        managerObject.AddComponent<GameManager>();
-    }*/
+    List<string> inventory = new List<string>();
 
     void Awake()
     {
@@ -27,6 +23,8 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+
+        DontDestroyOnLoad(gameObject);
     }
 
     void Pause()
@@ -53,5 +51,18 @@ public class GameManager : MonoBehaviour
         PlayerHealth = 20;
     }
 
+    public void addToInventory(string itemName)
+    {
+        inventory.Add(itemName);
+    }
+
+    public bool checkInventory(string itemName)
+    {
+        foreach (string item in inventory)
+        {
+            if (itemName == item) return true;
+        }
+        return false;
+    }
 
 }

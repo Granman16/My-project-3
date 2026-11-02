@@ -17,7 +17,7 @@ public class dangerousObject : MonoBehaviour
 
     }
 
-    public void OnTriggerStay(Collider other)
+    /*public void OnTriggerStay(Collider other)
     {
 
         if (!other.CompareTag("Player")) return;
@@ -27,7 +27,7 @@ public class dangerousObject : MonoBehaviour
             vitals.TakeDamage(damage);
         }
 
-    }
+    }*/
 
     public void OnTriggerEnter(Collider other)
     {

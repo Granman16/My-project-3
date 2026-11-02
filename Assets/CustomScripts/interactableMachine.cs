@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -14,7 +15,7 @@ public class interactableMachine : MonoBehaviour
     TextMeshProUGUI popUp;
     [SerializeField] string popUpText;
 
-    [SerializeField] moveObjectbyTrigger subject;
+    [SerializeField] Interactable_generic subject;
 
 
     private void OnTriggerEnter(Collider other)
@@ -27,6 +28,7 @@ public class interactableMachine : MonoBehaviour
             inProximity = true;
             presentCollider = other;
             machineHandler = other.GetComponentInParent<InputHandler>();
+            popUp.text = popUpText;
             if (popUp == null) { Debug.Log("no popup available"); }
             popUp.enabled = true;
 
@@ -40,24 +42,24 @@ public class interactableMachine : MonoBehaviour
             inProximity = false;
             presentCollider = null;
             popUp.enabled = false;
+            popUp.text = null;
+
         }
     }
 
     void Start()
     {
         popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
-        popUp.text = popUpText;
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
-
     }
 
     void Update()
     {
         if (inProximity && machineHandler.interactInput)
         {
-            subject.EvenActive();
-
+            subject.EventActive();
+             
         }
     }
        

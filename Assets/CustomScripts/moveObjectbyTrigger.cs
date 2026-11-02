@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.WSA;
 
-public class moveObjectbyTrigger : MonoBehaviour
+public class moveObjectbyTrigger : Interactable_generic
 {
     Rigidbody rb;
     Vector3 positionalOffset;
@@ -12,7 +12,7 @@ public class moveObjectbyTrigger : MonoBehaviour
     float animationTime = 4f;
     bool eventActive = false;
 
-    public void EvenActive()
+    public override void EventActive()
     {
         eventActive = !eventActive;
     }
