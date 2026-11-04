@@ -17,10 +17,10 @@ public class InputHandler : MonoBehaviour
     void Start()
     {
 
-        moveAction = InputSystem.actions.FindAction("Move");
-        jumpAction = InputSystem.actions.FindAction("Jump");
-        pushAction = InputSystem.actions.FindAction("Push");
-        interaction = InputSystem.actions.FindAction("Interact");
+        moveAction = InputSystem.actions.FindAction("Player/Move");
+        jumpAction = InputSystem.actions.FindAction("Player/Jump");
+        pushAction = InputSystem.actions.FindAction("Player/Push");
+        interaction = InputSystem.actions.FindAction("Player/Interact");
 
         Debug.Log("Move enabled: " + moveAction.enabled);
 
@@ -37,6 +37,11 @@ public class InputHandler : MonoBehaviour
         interactInput = interaction.WasPressedThisFrame();
 
         //Debug.Log("MoveInput: " + MoveInput);
+
+        Debug.Log(
+        $"Move action enabled: {moveAction.enabled}, " +
+        $"Move input: {moveAction.ReadValue<Vector2>()}"
+        );
 
     }
 }

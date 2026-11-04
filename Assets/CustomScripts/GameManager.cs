@@ -27,10 +27,10 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    void Pause()
+    public void Pause()
     {
         if (Time.timeScale == 0f) { Time.timeScale = 1f; }
-        else {Time.timeScale = 0f; }
+        else {Time.timeScale = 0f; } 
 
     }
 
