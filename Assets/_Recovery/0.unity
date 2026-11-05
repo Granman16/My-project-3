@@ -6464,6 +6464,10 @@ PrefabInstance:
       propertyPath: popUpText
       value: Press E to Interact
       objectReference: {fileID: 0}
+    - target: {fileID: 6025314813473925786, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+      propertyPath: 'subjects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1427082915}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7929,6 +7933,10 @@ PrefabInstance:
       propertyPath: popUpText
       value: Press E to interact
       objectReference: {fileID: 0}
+    - target: {fileID: 6025314813473925786, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+      propertyPath: 'subjects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 544923187}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

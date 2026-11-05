@@ -1,20 +1,19 @@
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class OnOffObject : Interactable_generic
 {
-    GameObject gm;
-    bool isActive = true;
+    [SerializeField] protected GameObject thisObject;
+    protected bool isActive = true;
 
-    public void Awake()
-    {
-        gm = GameObject.Find("Scifi_WidthLaser_barrier.001");
-    }
+    
     public override void EventActive()
     {
         isActive = !isActive;
-        gm.SetActive(isActive);
+        thisObject.SetActive(isActive);
 
     }
+
 
 }

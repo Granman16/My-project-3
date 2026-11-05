@@ -5,16 +5,46 @@ using UnityEngine.UI;
 public class ComputerUIControl : MonoBehaviour
 {
     GameObject player;
-    GameObject UICanvas;
+    static GameObject UICanvas;
 
     Button[] buttons;
 
     InputHandler UIHandler;
     private void Awake()
     {
+        /*player = GameObject.FindWithTag("Player");
+         if (UICanvas == null)
+         {
+            Debug.Log("null CUI Canvas");
+             UICanvas = GameObject.Find("ComputerUI");
+             //UICanvas.SetActive(false);
+
+         }*/
+
+        Debug.Log($"Awake called by {gameObject.name}");
+
         player = GameObject.FindWithTag("Player");
-        UICanvas = GameObject.Find("ComputerUI");
-        UICanvas.SetActive(false);
+
+        Debug.Log($"UICanvas before lookup: {UICanvas}");
+
+        if (UICanvas == null)
+        {
+            UICanvas = GameObject.Find("ComputerUI");
+
+            Debug.Log($"UICanvas after lookup: {UICanvas}");
+
+            if (UICanvas == null)
+            {
+                Debug.LogError(
+                    $"ComputerUI not found by {gameObject.name}"
+                );
+                return;
+            }
+
+            UICanvas.SetActive(false);
+        }
+
+        Debug.Log($"Initialization complete: {gameObject.name}");
     }
 
     public void OpenUI()
@@ -27,11 +57,12 @@ public class ComputerUIControl : MonoBehaviour
     public void OpenUI(Interactable_generic[] subjects)
     {        
         
-        player.GetComponent<ControlVitals>().enabled = false;
+        //player.GetComponent<ControlVitals>().enabled = false;
         player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         player.GetComponent<PlayerMovement>().enabled = false;
         player.GetComponent<Rigidbody>().isKinematic = true;
         InputSystem.actions.FindActionMap("Player").Disable();
+        InputSystem.actions.FindActionMap("UI").Enable();
 
         buttons = UICanvas.GetComponentsInChildren<Button>();
 
@@ -48,8 +79,9 @@ public class ComputerUIControl : MonoBehaviour
     // Update is called once per frame
     public void CloseUI()
     {
-        player.GetComponent <ControlVitals>().enabled = true;
+        //player.GetComponent <ControlVitals>().enabled = true;
         player.GetComponent<Rigidbody>().isKinematic = false;
+        InputSystem.actions.FindActionMap("UI").Disable();
         InputSystem.actions.FindActionMap("Player").Enable();
         player.GetComponent<PlayerMovement>().enabled = true;
         //player.GetComponent<InputHandler>().interactInput = false;

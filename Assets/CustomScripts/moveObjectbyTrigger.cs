@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.WSA;
 
-public class moveObjectbyTrigger : Interactable_generic
+public class TransformableObject : Interactable_generic
 {
     Rigidbody rb;
     Vector3 positionalOffset;
@@ -14,7 +14,7 @@ public class moveObjectbyTrigger : Interactable_generic
 
     public override void EventActive()
     {
-        eventActive = !eventActive;
+        eventActive = true;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

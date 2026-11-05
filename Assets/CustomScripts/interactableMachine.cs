@@ -20,7 +20,7 @@ public class interactableMachine : MonoBehaviour
 
     [SerializeField] bool hasUI;
 
-    [SerializeField] Interactable_generic[] subjects = new Interactable_generic[5];
+    [SerializeField] Interactable_generic[] subjects;
     ComputerUIControl computerUIControl;
 
 

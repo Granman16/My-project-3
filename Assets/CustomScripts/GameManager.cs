@@ -8,8 +8,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int PlayerHealth { get; set; } = 20;
-
+    public int PlayerHealth { get; set; } = 30;
     public static GameManager Instance { get; private set; }
 
     List<string> inventory = new List<string>();
@@ -37,18 +36,18 @@ public class GameManager : MonoBehaviour
     public void TakeDamage(int change)
     {
         if (PlayerHealth - change > 0) { PlayerHealth -= change; }
-        else {  Die(); }
+        else { PlayerHealth = 0; Die(); }
     }
     public void Heal(int change)
     {
-        if (PlayerHealth + change < 20) { PlayerHealth += change; }
+        if (PlayerHealth + change < 30) { PlayerHealth += change; }
         else { PlayerHealth += change; }
     }
 
     private void Die()
     {
         SceneManager.LoadScene("Level1");
-        PlayerHealth = 20;
+        PlayerHealth = 30;
     }
 
     public void addToInventory(string itemName)
@@ -64,5 +63,8 @@ public class GameManager : MonoBehaviour
         }
         return false;
     }
+
+
+
 
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class DiscreteClock: MonoBehaviour
+public class DiscreteClock
 {
     void Awake()
     {
-        DontDestroyOnLoad(this.gameObject);
+        
     }
 
     public DiscreteClock(float i)
