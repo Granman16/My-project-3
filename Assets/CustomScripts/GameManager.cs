@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
 {
     public int PlayerHealth { get; set; } = 30;
     public static GameManager Instance { get; private set; }
+    bool resetHealthNextFrame = false;
 
     List<string> inventory = new List<string>();
 
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
     public void TakeDamage(int change)
     {
         if (PlayerHealth - change > 0) { PlayerHealth -= change; }
-        else { PlayerHealth = 0; Die(); }
+        else { PlayerHealth = 0; }
     }
     public void Heal(int change)
     {
@@ -47,7 +48,6 @@ public class GameManager : MonoBehaviour
     private void Die()
     {
         SceneManager.LoadScene("Level1");
-        PlayerHealth = 30;
     }
 
     public void addToInventory(string itemName)
@@ -64,7 +64,21 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
+    public void Update()
+    {
+        if (resetHealthNextFrame == true)
+        {
+            PlayerHealth = 30;
+            resetHealthNextFrame = false;
+        }
 
+        if (PlayerHealth == 0)
+        {
+            Die();
+            resetHealthNextFrame = true;
+        }
+
+    }
 
 
 }
