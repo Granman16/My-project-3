@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,9 +10,12 @@ public class InputHandler : MonoBehaviour
 
     InputAction interaction;
 
+    InputAction pauseAction; 
+
     public Vector2 MoveInput { get; private set; }
     public bool jumpInput;
     public bool interactInput;
+    public bool pauseInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,6 +25,8 @@ public class InputHandler : MonoBehaviour
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
         pushAction = InputSystem.actions.FindAction("Player/Push");
         interaction = InputSystem.actions.FindAction("Player/Interact");
+        pauseAction = InputSystem.actions.FindAction("Pause");
+        
 
         Debug.Log("Move enabled: " + moveAction.enabled);
 
@@ -35,6 +41,7 @@ public class InputHandler : MonoBehaviour
         MoveInput = moveAction.ReadValue<Vector2>();
 
         interactInput = interaction.WasPressedThisFrame();
+        pauseInput = pauseAction.WasPressedThisFrame();
 
         //Debug.Log("MoveInput: " + MoveInput);
 
