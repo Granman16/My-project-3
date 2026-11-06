@@ -2,12 +2,16 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 
 public class GameManager : MonoBehaviour
 {
+
+
     public int PlayerHealth { get; set; } = 30;
     public static GameManager Instance { get; private set; }
     bool resetHealthNextFrame = false;
@@ -25,12 +29,11 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         DontDestroyOnLoad(gameObject);
+
     }
 
     public void Pause()
     {
-        if (Time.timeScale == 0f) { Time.timeScale = 1f; }
-        else {Time.timeScale = 0f; } 
 
     }
 
