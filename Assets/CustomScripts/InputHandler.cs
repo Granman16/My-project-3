@@ -25,7 +25,7 @@ public class InputHandler : MonoBehaviour
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
         pushAction = InputSystem.actions.FindAction("Player/Push");
         interaction = InputSystem.actions.FindAction("Player/Interact");
-        pauseAction = InputSystem.actions.FindAction("Pause");
+        pauseAction = InputSystem.actions.FindAction("Player/Pause");
         
 
         Debug.Log("Move enabled: " + moveAction.enabled);

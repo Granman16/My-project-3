@@ -1,13 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Android;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class manageUI : MonoBehaviour
 {
     string healthInfo;
+    bool paused;
 
-    InputHandler handler;
+    InputHandler playerHandler;
+    UI_InputHander UIHandler;
     TextMeshProUGUI HealthUI;
 
     GameObject PauseCanvas;
@@ -21,7 +24,8 @@ public class manageUI : MonoBehaviour
     void Start()
     {
         HealthUI = GetComponentInChildren<TextMeshProUGUI>();
-        handler = GameObject.FindWithTag("Player").GetComponent<InputHandler>();
+        playerHandler = GameObject.FindWithTag("Player").GetComponent<InputHandler>();
+        UIHandler = GetComponent<UI_InputHander>();
 
         PauseCanvas = GameObject.Find("PauseUI");
         player = GameObject.FindWithTag("Player");
@@ -34,15 +38,20 @@ public class manageUI : MonoBehaviour
         healthInfo = $"Health: {GameManager.Instance.PlayerHealth}";
         HealthUI.text = healthInfo;
 
-        if (handler.pauseInput)
+        if (playerHandler.pauseInput)
         {
             Pause();
+        }
+
+        if (UIHandler.pauseInput)
+        {
+            Unpause();
         }
     }
 
     void Pause()
     {
-        handler.pauseInput = false;
+        playerHandler.pauseInput = false;
 
         player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         player.GetComponent<PlayerMovement>().enabled = false;
@@ -60,6 +69,8 @@ public class manageUI : MonoBehaviour
         PauseCanvas.SetActive(true);
 
         Debug.Log("PAUSED");
+
+        paused = true;
     }
 
     void Unpause()
@@ -80,6 +91,8 @@ public class manageUI : MonoBehaviour
         PauseCanvas.SetActive(false);
 
         Debug.Log("UNPAUSED");
+
+        paused = false;
     }
 
 
