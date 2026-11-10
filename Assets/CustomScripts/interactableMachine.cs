@@ -1,5 +1,3 @@
-using System;
-using System.Security.Cryptography.X509Certificates;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -11,17 +9,13 @@ public class interactableMachine : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     bool inProximity;
-    InputHandler handler;
-        
+    InputHandler machineHandler;
     Collider presentCollider;
     
     TextMeshProUGUI popUp;
     [SerializeField] string popUpText;
 
-    [SerializeField] bool hasUI;
-
-    [SerializeField] Interactable_generic[] subjects;
-    ComputerUIControl computerUIControl;
+    [SerializeField] Interactable_generic subject;
 
 
     private void OnTriggerEnter(Collider other)
@@ -33,8 +27,7 @@ public class interactableMachine : MonoBehaviour
 
             inProximity = true;
             presentCollider = other;
-
-            handler = other.GetComponentInParent<InputHandler>();
+            machineHandler = other.GetComponentInParent<InputHandler>();
             popUp.text = popUpText;
             if (popUp == null) { Debug.Log("no popup available"); }
             popUp.enabled = true;
@@ -57,26 +50,16 @@ public class interactableMachine : MonoBehaviour
     void Start()
     {
         popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
-
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
-
-        computerUIControl = GetComponentInParent<ComputerUIControl>();
     }
 
     void Update()
     {
-        if (inProximity && handler.interactInput)
+        if (inProximity && machineHandler.interactInput)
         {
-            if (!hasUI) { subjects[0].EventActive(); }
-            else if (computerUIControl.IsOpen == false)
-            {
-                Debug.Log("OPENING UI");
-
-                computerUIControl.OpenUI(subjects);
-                popUp.enabled = false;
-            }
-
+            subject.EventActive();
+             
         }
     }
        
