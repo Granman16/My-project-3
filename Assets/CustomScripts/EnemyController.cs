@@ -7,7 +7,12 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
-    private enum State { Patrol, Chase }
+    private enum State 
+    { 
+        Patrol, 
+        Chase,
+        Attacking
+    }
 
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
@@ -33,11 +38,16 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private LayerMask visionBlockers = ~0;
     [SerializeField] private float eyeHeight = 1.5f;
 
+    [Header("Attacking")]
+    [SerializeField] private float attackRange = 1.2f;
+
+
     private NavMeshAgent _agent;
     private Animator _animator;
     private State _state = State.Patrol;
     private int _currentPatrolIndex;
     private bool _isWaiting;
+    private bool _isAttacking;
 
     private void Awake()
     {
@@ -77,6 +87,8 @@ public class EnemyController : MonoBehaviour
         else Patrol();
 
         UpdateAnimations();
+
+        
     }
 
     // ---------- State switching ----------
@@ -89,11 +101,11 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        float distance = Vector3.Distance(transform.position, player.position);
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        if (_state == State.Patrol && distance <= detectionRange && CanSeePlayer())
+        if (_state == State.Patrol && distanceToPlayer <= detectionRange && CanSeePlayer())
             StartChase();
-        else if (_state == State.Chase && distance > loseRange)
+        else if (_state == State.Chase && distanceToPlayer > loseRange)
             StartPatrol();
     }
 
@@ -171,6 +183,11 @@ public class EnemyController : MonoBehaviour
 
         // The agent stops turning once it reaches its stopping distance,
         // so keep facing the player manually when close.
+        if (Vector3.Distance(transform.position, player.position) <= attackRange)
+        {
+            _state = State.Attacking;
+            StartAttack();
+        }
         if (!_agent.pathPending && _agent.remainingDistance <= chaseStopDistance)
         {
             Vector3 toPlayer = player.position - transform.position;
@@ -183,6 +200,12 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    private void StartAttack()
+    {
+        _agent.isStopped = true;
+        _isAttacking = true;
+        _animator.SetTrigger("Attack");
+    }
     private bool CanSeePlayer()
     {
         if (!requireLineOfSight) return true;
