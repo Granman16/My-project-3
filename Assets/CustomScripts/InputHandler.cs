@@ -45,10 +45,10 @@ public class InputHandler : MonoBehaviour
 
         //Debug.Log("MoveInput: " + MoveInput);
 
-        Debug.Log(
+        /*Debug.Log(
         $"Move action enabled: {moveAction.enabled}, " +
         $"Move input: {moveAction.ReadValue<Vector2>()}"
-        );
+        );*/
 
     }
 }

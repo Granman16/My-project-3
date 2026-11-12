@@ -5,15 +5,18 @@ using UnityEngine;
 public class OnOffObject : Interactable_generic
 {
     [SerializeField] protected GameObject thisObject;
-    protected bool isActive = true;
-
+    bool toggle = true;
     
     public override void EventActive()
     {
-        isActive = !isActive;
-        thisObject.SetActive(isActive);
-
+        toggle = !toggle;
+        thisObject.SetActive(toggle);
+        requestAction = false;
     }
 
+    public override void RequestAction()
+    {
+        EventActive();
+    }
 
 }

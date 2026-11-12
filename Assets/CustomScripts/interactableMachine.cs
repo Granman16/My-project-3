@@ -68,7 +68,7 @@ public class interactableMachine : MonoBehaviour
     {
         if (inProximity && handler.interactInput)
         {
-            if (!hasUI) { subjects[0].EventActive(); }
+            if (!hasUI) { subjects[0].RequestAction(); }
             else if (computerUIControl.IsOpen == false)
             {
                 Debug.Log("OPENING UI");

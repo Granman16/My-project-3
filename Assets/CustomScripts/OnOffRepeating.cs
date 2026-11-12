@@ -7,41 +7,45 @@ public class OnOffRepeating : Interactable_generic
     [SerializeField] GameObject obj;
 
     bool toggle = true;
-    bool isActive = true;
+    [SerializeField] bool eventActive;
+    [SerializeField] float timeInterval;
 
-    void EventActice()
+    public override void EventActive()
     {
-        isActive = !isActive;
-    }
 
-    void Toggle()
-    {
-        toggle = !toggle;
-        obj.SetActive(toggle);
-    }
+        if (clock == null)
+        {
+            clock = new DiscreteClock(timeInterval);
+            Debug.Log("Clock instantiated");
+        }
+        else if (clock.trigger())
+        {
 
+            toggle = !toggle;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
+            obj.SetActive(toggle);
+            Debug.Log("Clock triggered");
+
+            if (requestAction)
+            {
+                eventActive = false;
+                clock = null;
+            }
+        }
     }
+   
 
     // Update is called once per frame
     public void Update()
     {
-        if (isActive)
+        if (requestAction && !eventActive)
         {
-            if (clock == null)
-            {
-                clock = new DiscreteClock(1.0f);
-                Debug.Log("Clock instantiated");
-            }
-            else if (clock.trigger())
-            {
-                Toggle();
-                Debug.Log("Clock triggered");
-            }
+            requestAction = false; eventActive = true;
+        }
+
+        if (eventActive)
+        {
+            EventActive();
         }
     }
 }

@@ -66,7 +66,7 @@ public class ComputerUIControl : MonoBehaviour
 
         buttons = UICanvas.GetComponentsInChildren<Button>();
 
-        buttons[0].onClick.AddListener(() => subjects[0].EventActive());
+        buttons[0].onClick.AddListener(() => subjects[0].RequestAction());
         buttons[1].onClick.AddListener(() => CloseUI());
 
         IsOpen = true;
