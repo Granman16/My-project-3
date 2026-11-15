@@ -21,8 +21,12 @@ public class interactableMachine : MonoBehaviour
     [SerializeField] bool hasUI;
 
     [SerializeField] Interactable_generic[] subjects;
+    [SerializeField] bool[] locks;
+
     ComputerUIControl computerUIControl;
 
+    Action[] buttonActions;
+    [SerializeField] string[] messages;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -56,12 +60,37 @@ public class interactableMachine : MonoBehaviour
 
     void Start()
     {
+        buttonActions = new Action[messages.Length];
+
+
         popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
 
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
 
         computerUIControl = GetComponentInParent<ComputerUIControl>();
+
+        for (int i = 0; i < subjects.Length; i++)
+        {
+            if (i < locks.Length && locks[i] == false)
+            {
+                buttonActions[i] = subjects[i].RequestAction;
+            }
+            else
+            {
+                int delegateIndex = i;
+                buttonActions[i] = () =>
+                {
+                    if (GameManager.Instance.checkInventory("KeyCard1")) { subjects[delegateIndex].RequestAction(); }
+                    else { popUp.text = "You need a Keycard to do this!"; }
+                };
+            }
+        }
+
+        buttonActions[subjects.Length] = GetComponentInParent<ComputerUIControl>().CloseUI;
+
+
+
     }
 
     void Update()
@@ -73,12 +102,12 @@ public class interactableMachine : MonoBehaviour
             {
                 Debug.Log("OPENING UI");
 
-                computerUIControl.OpenUI(subjects);
-                popUp.enabled = false;
+                computerUIControl.OpenUI(buttonActions, messages);
             }
 
         }
     }
        
 }
+
 

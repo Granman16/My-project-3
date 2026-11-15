@@ -18,7 +18,11 @@ public class PlayerMovement : MonoBehaviour
     InputHandler movementHandler;
 
     Vector2 direction;
-    bool jumping;
+    bool jumping = false;
+    bool jumpRequest = false;
+    int jpresses = 0;
+
+    [SerializeField] bool doubleJumpEnabled = false;
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,8 +36,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (jumping == false)
-        { jumping = movementHandler.jumpInput; }
+        if (jumpRequest == false)
+        { jumpRequest = movementHandler.jumpInput; }
     }
 
 
@@ -42,13 +46,35 @@ public class PlayerMovement : MonoBehaviour
     {
         direction = movementHandler.MoveInput;
 
-        if (jumping && isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.1f))
-        {
-            verticalMovement += jumpforce;
-        }
-        else { verticalMovement = 0; }
-        jumping = false;
 
+        if (isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.01f))
+        {
+            jpresses = 0;
+        }
+        Debug.Log($"Jump press count: {jpresses}");
+
+        if (!doubleJumpEnabled)
+        {
+
+            if (jumpRequest && isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.1f))
+            {
+                verticalMovement += jumpforce;
+                jpresses++;
+            }
+            else { verticalMovement = 0; }
+            jumpRequest = false;
+        }
+
+        if (doubleJumpEnabled)
+        {
+            if (jumpRequest && jpresses < 1)
+            {
+                verticalMovement += jumpforce;
+                jpresses++;
+            }
+            else { verticalMovement = 0; }
+            jumpRequest = false;
+        }
 
 
         rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + verticalMovement, direction.y * speed * 0.6f);

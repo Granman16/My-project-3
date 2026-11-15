@@ -10,6 +10,8 @@ public class Portal : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             SceneManager.LoadScene(destinationScene);
+            GameManager.Instance.removeFromInventory("Keycard1");
+
 
         }
     }   

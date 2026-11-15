@@ -67,6 +67,17 @@ public class GameManager : MonoBehaviour
         return false;
     }
 
+    public void removeFromInventory(string itemName)
+    {
+        foreach (string item in inventory)
+        {
+            if (item == itemName)
+            {
+                inventory.Remove(itemName);
+            }
+        }
+    }
+
     public void Update()
     {
         if (resetHealthNextFrame == true)
