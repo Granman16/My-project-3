@@ -7,9 +7,9 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
-    private enum State 
-    { 
-        Patrol, 
+    private enum State
+    {
+        Patrol,
         Chase,
         Attacking
     }
@@ -40,6 +40,13 @@ public class EnemyController : MonoBehaviour
 
     [Header("Attacking")]
     [SerializeField] private float attackRange = 1.2f;
+    [SerializeField] private int attackDamage = 10;
+    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float attackDamageDelay = 0.3f;
+    [SerializeField] private Animator attackAnimator;
+    [SerializeField] private string attackTrigger = "Attack";
+
+    private Coroutine _attackRoutine;
 
 
     private NavMeshAgent _agent;
@@ -54,11 +61,19 @@ public class EnemyController : MonoBehaviour
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
 
+        if (attackAnimator == null)
+            attackAnimator = _animator;
+
         if (player == null)
         {
             GameObject found = GameObject.FindGameObjectWithTag("Player");
-            if (found != null) player = found.transform;
-            else Debug.LogWarning($"{name}: no object tagged 'Player' found, enemy will only patrol.", this);
+
+            if (found != null)
+                player = found.transform;
+            else
+                Debug.LogWarning(
+                    $"{name}: no object tagged 'Player' found.",
+                    this);
         }
     }
 
@@ -83,12 +98,22 @@ public class EnemyController : MonoBehaviour
 
         UpdateState();
 
-        if (_state == State.Chase) Chase();
-        else Patrol();
+        switch (_state)
+        {
+            case State.Patrol:
+                Patrol();
+                break;
+
+            case State.Chase:
+                Chase();
+                break;
+
+            case State.Attacking:
+                Attack();
+                break;
+        }
 
         UpdateAnimations();
-
-        
     }
 
     // ---------- State switching ----------
@@ -177,34 +202,117 @@ public class EnemyController : MonoBehaviour
 
     // ---------- Chase ----------
 
+    // The agent stops turning once it reaches its stopping distance,
+    // so keep facing the player manually when close.
     private void Chase()
     {
         _agent.SetDestination(player.position);
 
-        // The agent stops turning once it reaches its stopping distance,
-        // so keep facing the player manually when close.
-        if (Vector3.Distance(transform.position, player.position) <= attackRange)
+        float distanceToPlayer = Vector3.Distance(
+            transform.position,
+            player.position);
+
+        if (distanceToPlayer <= attackRange)
         {
             _state = State.Attacking;
-            StartAttack();
+            _agent.isStopped = true;
+
+            if (_attackRoutine == null)
+                _attackRoutine = StartCoroutine(AttackLoop());
+
+            return;
         }
-        if (!_agent.pathPending && _agent.remainingDistance <= chaseStopDistance)
+
+        if (!_agent.pathPending &&
+            _agent.remainingDistance <= chaseStopDistance)
         {
-            Vector3 toPlayer = player.position - transform.position;
-            toPlayer.y = 0f;
-            if (toPlayer.sqrMagnitude > 0.001f)
-            {
-                Quaternion look = Quaternion.LookRotation(toPlayer);
-                transform.rotation = Quaternion.Slerp(transform.rotation, look, 10f * Time.deltaTime);
-            }
+            FacePlayer();
         }
     }
 
-    private void StartAttack()
+    private void Attack()
     {
+        if (player == null)
+        {
+            StartPatrol();
+            return;
+        }
+
+        float distanceToPlayer = Vector3.Distance(
+            transform.position,
+            player.position);
+
+        if (distanceToPlayer > attackRange)
+        {
+            _state = State.Chase;
+            _agent.isStopped = false;
+            return;
+        }
+
         _agent.isStopped = true;
-        _isAttacking = true;
-        _animator.SetTrigger("Attack");
+        FacePlayer();
+
+        if (_attackRoutine == null)
+            _attackRoutine = StartCoroutine(AttackLoop());
+    }
+
+    private IEnumerator AttackLoop()
+    {
+        while (player != null &&
+               _state == State.Attacking &&
+               Vector3.Distance(transform.position, player.position)
+                   <= attackRange)
+        {
+            ControlVitals vitals =
+                player.GetComponentInParent<ControlVitals>();
+
+            if (vitals == null)
+            {
+                Debug.LogWarning(
+                    "The player does not have a ControlVitals component.",
+                    player);
+
+                break;
+            }
+
+            attackAnimator.SetTrigger(attackTrigger);
+
+            yield return new WaitForSeconds(attackDamageDelay);
+
+            if (player != null &&
+                Vector3.Distance(transform.position, player.position)
+                    <= attackRange)
+            {
+                vitals.TakeDamage(attackDamage);
+            }
+
+            yield return new WaitForSeconds(attackCooldown);
+        }
+
+        _attackRoutine = null;
+
+        if (player != null && _state == State.Attacking)
+        {
+            _state = State.Chase;
+            _agent.isStopped = false;
+        }
+    }
+
+    private void FacePlayer()
+    {
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            10f * Time.deltaTime);
     }
     private bool CanSeePlayer()
     {
