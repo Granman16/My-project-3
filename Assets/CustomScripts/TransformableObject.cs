@@ -7,17 +7,17 @@ using static UnityEngine.GraphicsBuffer;
 public class TransformableObject : Interactable_generic
 {
     Rigidbody rb;
-    [SerializeField] Vector3 positionalOffset;
-    Vector3 position2;
-    Vector3 position1;
+    [SerializeField] protected Vector3 positionalOffset;
+    protected Vector3 position2;
+    protected Vector3 position1;
     bool lastPositionIsOne;
     float speed;
 
 
-    [SerializeField] float animationTime;
-    [SerializeField] bool eventActive = false;
-    [SerializeField] bool startAtP2;
-    [SerializeField] bool discreteMovement;
+    [SerializeField] protected float animationTime;
+    [SerializeField] protected bool eventActive = false;
+    [SerializeField] protected bool startAtP2;
+    [SerializeField] protected bool discreteMovement;
 
     public override void EventActive()
     {
@@ -25,7 +25,7 @@ public class TransformableObject : Interactable_generic
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
 
@@ -45,7 +45,7 @@ public class TransformableObject : Interactable_generic
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if(!eventActive && requestAction)
         { eventActive = true; requestAction = false; Debug.Log("EVENT START"); }

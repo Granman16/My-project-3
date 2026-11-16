@@ -1,4 +1,8 @@
+using System;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -44,6 +48,8 @@ public class ComputerUIControl : MonoBehaviour
             UICanvas.SetActive(false);
         }
 
+
+
         Debug.Log($"Initialization complete: {gameObject.name}");
     }
 
@@ -54,9 +60,10 @@ public class ComputerUIControl : MonoBehaviour
 
     public bool IsOpen {  get; private set; }
 
-    public void OpenUI(Interactable_generic[] subjects)
-    {        
-        
+    public void OpenUI(Action[] buttonfunctions, string[] messages)
+    {
+        buttons = UICanvas.GetComponentsInChildren<Button>();
+
         //player.GetComponent<ControlVitals>().enabled = false;
         player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         player.GetComponent<PlayerMovement>().enabled = false;
@@ -64,10 +71,22 @@ public class ComputerUIControl : MonoBehaviour
         InputSystem.actions.FindActionMap("Player").Disable();
         InputSystem.actions.FindActionMap("UI").Enable();
 
-        buttons = UICanvas.GetComponentsInChildren<Button>();
 
-        buttons[0].onClick.AddListener(() => subjects[0].RequestAction());
-        buttons[1].onClick.AddListener(() => CloseUI());
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (i < messages.Length && i < buttonfunctions.Length)
+            {
+                buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = messages[i];
+
+                Action action = buttonfunctions[i];
+                buttons[i].onClick.AddListener(() => action());
+            }
+            else
+            {
+                buttons[i].gameObject.SetActive(false);
+            }
+         
+        }
 
         IsOpen = true;
         UICanvas.SetActive(true);
@@ -91,6 +110,12 @@ public class ComputerUIControl : MonoBehaviour
 
         Cursor.visible= false;
         Cursor.lockState= CursorLockMode.Locked;
+
+        foreach (Button b in buttons)
+        {
+            b.onClick.RemoveAllListeners();
+            b.gameObject.SetActive(true);
+        }
 
         Debug.Log("CLOSING UI");
 

@@ -2,15 +2,19 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 
 public class GameManager : MonoBehaviour
 {
-    public int PlayerHealth { get; set; } = 20;
 
+
+    public int PlayerHealth { get; set; } = 30;
     public static GameManager Instance { get; private set; }
+    bool resetHealthNextFrame = false;
 
     List<string> inventory = new List<string>();
 
@@ -25,30 +29,28 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         DontDestroyOnLoad(gameObject);
+
     }
 
-    void Pause()
+    public void Pause()
     {
-        if (Time.timeScale == 0f) { Time.timeScale = 1f; }
-        else {Time.timeScale = 0f; }
 
     }
 
     public void TakeDamage(int change)
     {
         if (PlayerHealth - change > 0) { PlayerHealth -= change; }
-        else {  Die(); }
+        else { PlayerHealth = 0; }
     }
     public void Heal(int change)
     {
-        if (PlayerHealth + change < 20) { PlayerHealth += change; }
+        if (PlayerHealth + change < 30) { PlayerHealth += change; }
         else { PlayerHealth += change; }
     }
 
     private void Die()
     {
         SceneManager.LoadScene("Level1");
-        PlayerHealth = 20;
     }
 
     public void addToInventory(string itemName)
@@ -64,5 +66,33 @@ public class GameManager : MonoBehaviour
         }
         return false;
     }
+
+    public void removeFromInventory(string itemName)
+    {
+        foreach (string item in inventory)
+        {
+            if (item == itemName)
+            {
+                inventory.Remove(itemName);
+            }
+        }
+    }
+
+    public void Update()
+    {
+        if (resetHealthNextFrame == true)
+        {
+            PlayerHealth = 30;
+            resetHealthNextFrame = false;
+        }
+
+        if (PlayerHealth == 0)
+        {
+            Die();
+            resetHealthNextFrame = true;
+        }
+
+    }
+
 
 }

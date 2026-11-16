@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,5 +18,10 @@ public class Grabbable : Interactable_generic
     {
         gm.addToInventory(objectName);
         this.gameObject.SetActive(false);
+        GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>().text = null;
+    }
+    public override void RequestAction()
+    {
+        EventActive();
     }
 }

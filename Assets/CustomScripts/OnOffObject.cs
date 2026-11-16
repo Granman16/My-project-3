@@ -16,6 +16,7 @@ public class OnOffObject : Interactable_generic
 
     public override void RequestAction()
     {
+        base.RequestAction();
         EventActive();
     }
 
