@@ -1,18 +1,15 @@
-
-using Unity.VisualScripting;
 using UnityEngine;
-public class ControlVitals : MonoBehaviour
-{
-    Renderer aRenderer;
 
 
-    public void TakeDamage(int amount)
+    public class ControlVitals : MonoBehaviour
     {
-        GameManager.Instance.TakeDamage(amount);
-    }
+        public void TakeDamage(int amount)
+        {
+            GameManager.Instance.TakeDamage(amount);
+        }
 
-    public void Heal(int amount)
-    {
-        GameManager.Instance.Heal(amount);
+        public void Heal(int amount)
+        {
+            GameManager.Instance.Heal(amount);
+        }
     }
-}
