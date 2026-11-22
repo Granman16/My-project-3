@@ -68,18 +68,18 @@ public class interactableMachine : MonoBehaviour
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
 
-        computerUIControl = GetComponentInParent<ComputerUIControl>();
 
         for (int i = 0; i < subjects.Length; i++)
         {
             if (i < locks.Length && locks[i] == false)
             {
-                buttonActions[i] = subjects[i].RequestAction;
+                int delegateIndex = i;
+                buttonActions[delegateIndex] = subjects[i].RequestAction;
             }
             else
             {
                 int delegateIndex = i;
-                buttonActions[i] = () =>
+                buttonActions[delegateIndex] = () =>
                 {
                     if (GameManager.Instance.checkInventory("KeyCard1")) { subjects[delegateIndex].RequestAction(); }
                     else { popUp.text = "You need a Keycard to do this!"; }
@@ -87,7 +87,11 @@ public class interactableMachine : MonoBehaviour
             }
         }
 
-        buttonActions[subjects.Length] = GetComponentInParent<ComputerUIControl>().CloseUI;
+        if (hasUI)
+        {
+            computerUIControl = GetComponentInParent<ComputerUIControl>();
+            buttonActions[subjects.Length] = GetComponentInParent<ComputerUIControl>().CloseUI;
+        }
 
 
 
