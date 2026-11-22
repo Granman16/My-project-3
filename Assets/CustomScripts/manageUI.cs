@@ -64,6 +64,7 @@ public class manageUI : MonoBehaviour
 
         buttons[0].onClick.AddListener(() => Unpause());
         buttons[1].onClick.AddListener(() => {SceneManager.LoadScene(SceneManager.GetActiveScene().name); Unpause();});
+        buttons[2].onClick.AddListener(() => { SceneManager.LoadScene("MainMenu"); });
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
