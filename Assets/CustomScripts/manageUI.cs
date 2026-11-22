@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Android;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class manageUI : MonoBehaviour
@@ -62,6 +63,7 @@ public class manageUI : MonoBehaviour
         buttons = PauseCanvas.GetComponentsInChildren<Button>();
 
         buttons[0].onClick.AddListener(() => Unpause());
+        buttons[1].onClick.AddListener(() => {SceneManager.LoadScene(SceneManager.GetActiveScene().name); Unpause();});
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
