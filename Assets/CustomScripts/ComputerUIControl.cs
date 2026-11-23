@@ -12,28 +12,29 @@ public class ComputerUIControl : MonoBehaviour
     static GameObject UICanvas;
 
     Button[] buttons;
+    public static ComputerUIControl LoneInstance = null;
 
     InputHandler UIHandler;
+    [SerializeField] private TextMeshProUGUI printOut;
+
     private void Awake()
     {
-        /*player = GameObject.FindWithTag("Player");
-         if (UICanvas == null)
-         {
-            Debug.Log("null CUI Canvas");
-             UICanvas = GameObject.Find("ComputerUI");
-             //UICanvas.SetActive(false);
 
-         }*/
+        if (LoneInstance != null && this != LoneInstance)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        
+        LoneInstance = this;
 
-        Debug.Log($"Awake called by {gameObject.name}");
 
         player = GameObject.FindWithTag("Player");
 
-        Debug.Log($"UICanvas before lookup: {UICanvas}");
 
         if (UICanvas == null)
         {
-            UICanvas = GameObject.Find("ComputerUI");
+            UICanvas = GameObject.Find("ComputerUI 1");
 
             Debug.Log($"UICanvas after lookup: {UICanvas}");
 
@@ -48,21 +49,71 @@ public class ComputerUIControl : MonoBehaviour
             UICanvas.SetActive(false);
         }
 
-
-
-        Debug.Log($"Initialization complete: {gameObject.name}");
     }
 
-    public void OpenUI()
-    {
-        //machine.machineHandler
-    }
+    
 
     public bool IsOpen {  get; private set; }
+
+    public void OpenUI(ComputerAction[] compactions)
+    {
+        buttons = UICanvas.GetComponentsInChildren<Button>();
+        printOut.text = "System Active";
+
+        //player.GetComponent<ControlVitals>().enabled = false;
+        player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        player.GetComponent<PlayerMovement>().enabled = false;
+        player.GetComponent<Rigidbody>().isKinematic = true;
+        InputSystem.actions.FindActionMap("Player").Disable();
+        InputSystem.actions.FindActionMap("UI").Enable();
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            if (i < compactions.Length)
+            {
+                int indexHolder = i;
+                buttons[indexHolder].GetComponentInChildren<TextMeshProUGUI>().text = compactions[indexHolder].buttonMsg;
+
+                buttons[indexHolder].onClick.AddListener(() =>
+                {
+                    printOut.text = compactions[indexHolder].PressActionButton();
+                }   
+                );
+            }
+            else
+            {
+                buttons[i].gameObject.SetActive(false);
+            }
+
+        }
+
+        IsOpen = true;
+        UICanvas.SetActive(true);
+
+        if (Cursor.visible == false)
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+        
+    }
+
+    public void OpenUI(ComputerAction[] computerActions, string message)
+    {
+        OpenUI(computerActions);
+        printOut.text = message;
+
+        if (Cursor.visible == false)
+        {
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+        }
+    }
 
     public void OpenUI(Action[] buttonfunctions, string[] messages)
     {
         buttons = UICanvas.GetComponentsInChildren<Button>();
+        printOut.text = "System Active";
 
         //player.GetComponent<ControlVitals>().enabled = false;
         player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;

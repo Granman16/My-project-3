@@ -23,7 +23,9 @@ public class interactableMachine : MonoBehaviour
     [SerializeField] Interactable_generic[] subjects;
     [SerializeField] bool[] locks;
 
-    ComputerUIControl computerUIControl;
+    ComputerUIControl computerUIControl = null;
+
+    ComputerAction[] computerActions;
 
     Action[] buttonActions;
     [SerializeField] string[] messages;
@@ -60,7 +62,7 @@ public class interactableMachine : MonoBehaviour
 
     void Start()
     {
-        buttonActions = new Action[messages.Length];
+        buttonActions = new Action[subjects.Length + 1];
 
 
         popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
@@ -82,15 +84,15 @@ public class interactableMachine : MonoBehaviour
                 buttonActions[delegateIndex] = () =>
                 {
                     if (GameManager.Instance.checkInventory("KeyCard1")) { subjects[delegateIndex].RequestAction(); }
-                    else { popUp.text = "You need a Keycard to do this!"; }
+                    else if (!hasUI) { popUp.text = "You need a Keycard to do this!"; }
+                    else { }
                 };
             }
         }
 
         if (hasUI)
         {
-            computerUIControl = GetComponentInParent<ComputerUIControl>();
-            buttonActions[subjects.Length] = GetComponentInParent<ComputerUIControl>().CloseUI;
+            buttonActions[subjects.Length] = ComputerUIControl.LoneInstance.CloseUI;
         }
 
 
@@ -102,11 +104,11 @@ public class interactableMachine : MonoBehaviour
         if (inProximity && handler.interactInput)
         {
             if (!hasUI) { subjects[0].RequestAction(); }
-            else if (computerUIControl.IsOpen == false)
+            else if (ComputerUIControl.LoneInstance.IsOpen == false)
             {
                 Debug.Log("OPENING UI");
 
-                computerUIControl.OpenUI(buttonActions, messages);
+                ComputerUIControl.LoneInstance.OpenUI(buttonActions, messages);
             }
 
         }
