@@ -453,7 +453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializedBakingSet: {fileID: 0}
-  sceneGUID: 58c1a73b4b0f00342a2350ae82b6fe65
+  sceneGUID: 883061ea12264234c8e88cb93577cdb7
   obsoleteAsset: {fileID: 0}
   obsoleteCellSharedDataAsset: {fileID: 0}
   obsoleteCellSupportDataAsset: {fileID: 0}
@@ -522,7 +522,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.55624324
+      value: -3.4437568
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalRotation.w
