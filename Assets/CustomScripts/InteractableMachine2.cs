@@ -79,8 +79,9 @@ public class interactableMachine2 : MonoBehaviour
             {
                 Acts[delegateIndex].purpose = () =>
                 {
-                    ComputerUIControl.LoneInstance.CloseUI();
-                    ComputerUIControl.LoneInstance.OpenUI(SecondaryActs, Acts[delegateIndex].successMsg);
+                    //ComputerUIControl.LoneInstance.CloseUI();
+                    //ComputerUIControl.LoneInstance.OpenUI(SecondaryActs, Acts[delegateIndex].successMsg);
+                    ComputerUIControl.LoneInstance.SwitchUI(SecondaryActs, Acts[delegateIndex].successMsg);
                 };
             }
 
@@ -95,13 +96,17 @@ public class interactableMachine2 : MonoBehaviour
         //Acts[Acts.Length - 1].purpose = ComputerUIControl.LoneInstance.CloseUI;
         //Acts[Acts.Length - 1].buttonMsg = "Exit System";
 
-        SecondaryActs[SecondaryActs.Length - 1].purpose = (() =>
-        {
-            ComputerUIControl.LoneInstance.CloseUI();
-            ComputerUIControl.LoneInstance.OpenUI(Acts);
-        });
-        SecondaryActs[SecondaryActs.Length - 1].buttonMsg = "Return to Main";
 
+        if (SecondaryActs.Length != 0)
+        {
+            SecondaryActs[SecondaryActs.Length - 1].purpose = (() =>
+            {
+                //ComputerUIControl.LoneInstance.CloseUI();
+                //ComputerUIControl.LoneInstance.OpenUI(Acts);
+                ComputerUIControl.LoneInstance.SwitchUI(Acts);
+            });
+            SecondaryActs[SecondaryActs.Length - 1].buttonMsg = "Return to Main";
+        }
     }
 
     void Update()

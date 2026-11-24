@@ -2323,6 +2323,12 @@ MonoBehaviour:
     successMsg: 
     failMsg: 
     isLocked: 0
+  SecondaryActs:
+  - Subject: {fileID: 0}
+    buttonMsg: 
+    successMsg: 
+    failMsg: 
+    isLocked: 0
 --- !u!1 &880536618
 GameObject:
   m_ObjectHideFlags: 0
@@ -2755,6 +2761,37 @@ Transform:
   - {fileID: 1603277200}
   m_Father: {fileID: 465663178}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!1 &974473289 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4925548165763320220, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+  m_PrefabInstance: {fileID: 1739484145}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &974473294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 974473289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8f51ff4ddf5054ca881265414df697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine2
+  popUpText: Press E to Interact
+  hasUI: 1
+  Acts:
+  - Subject: {fileID: 1427082915}
+    buttonMsg: Toggle Security Gate
+    successMsg: Gate Toggled
+    failMsg: 
+    isLocked: 0
+  - Subject: {fileID: 0}
+    buttonMsg: Exit System
+    successMsg: 
+    failMsg: 
+    isLocked: 0
+  SecondaryActs: []
 --- !u!1 &1007882677 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 206f9608447ec0f4da5e740c16de5279, type: 3}
@@ -5352,9 +5389,16 @@ PrefabInstance:
       objectReference: {fileID: 1427082915}
     m_RemovedComponents:
     - {fileID: 1674198718494328118, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+    - {fileID: 3250969539196127244, guid: d22b0cb4d404681428e67605a4483939, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4925548165763320220, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 974473294}
+    - targetCorrespondingSourceObject: {fileID: 294225196108503302, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1782327889}
   m_SourcePrefab: {fileID: 100100000, guid: d22b0cb4d404681428e67605a4483939, type: 3}
 --- !u!1 &1741208008 stripped
 GameObject:
@@ -5529,6 +5573,37 @@ Transform:
   - {fileID: 847154549}
   m_Father: {fileID: 465663178}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!1 &1782327884 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 294225196108503302, guid: d22b0cb4d404681428e67605a4483939, type: 3}
+  m_PrefabInstance: {fileID: 1739484145}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1782327889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782327884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8f51ff4ddf5054ca881265414df697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine2
+  popUpText: Press E to interact
+  hasUI: 1
+  Acts:
+  - Subject: {fileID: 1427082915}
+    buttonMsg: Toggle Security Gate
+    successMsg: Gate Toggled
+    failMsg: 
+    isLocked: 0
+  - Subject: {fileID: 0}
+    buttonMsg: Exit System
+    successMsg: 
+    failMsg: 
+    isLocked: 0
+  SecondaryActs: []
 --- !u!1001 &1828092730
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6563,9 +6638,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4813932232776008085, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
+      propertyPath: m_Name
+      value: ComputerUI 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4813932232776008085, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7018275398777822744, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
       propertyPath: m_Name
       value: UIManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7406930714757619525, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7935262191193181317, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6606,6 +6693,10 @@ PrefabInstance:
     - target: {fileID: 7935262191193181317, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7956827344710012749, guid: c1d09cc3060582746afe0e56f27ef4b4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

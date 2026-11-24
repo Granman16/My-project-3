@@ -25,7 +25,7 @@ public class ComputerUIControl : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
-        
+
         LoneInstance = this;
 
 
@@ -51,11 +51,11 @@ public class ComputerUIControl : MonoBehaviour
 
     }
 
-    
 
-    public bool IsOpen {  get; private set; }
 
-    public void OpenUI(ComputerAction[] compactions)
+    public bool IsOpen { get; private set; }
+
+    public void OpenUI(ComputerAction[] Acts)
     {
         buttons = UICanvas.GetComponentsInChildren<Button>();
         printOut.text = "System Active";
@@ -69,15 +69,15 @@ public class ComputerUIControl : MonoBehaviour
 
         for (int i = 0; i < buttons.Length; i++)
         {
-            if (i < compactions.Length)
+            if (i < Acts.Length)
             {
                 int indexHolder = i;
-                buttons[indexHolder].GetComponentInChildren<TextMeshProUGUI>().text = compactions[indexHolder].buttonMsg;
+                buttons[indexHolder].GetComponentInChildren<TextMeshProUGUI>().text = Acts[indexHolder].buttonMsg;
 
                 buttons[indexHolder].onClick.AddListener(() =>
                 {
-                    printOut.text = compactions[indexHolder].PressActionButton();
-                }   
+                    printOut.text = Acts[indexHolder].PressActionButton();
+                }
                 );
             }
             else
@@ -95,19 +95,13 @@ public class ComputerUIControl : MonoBehaviour
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
         }
-        
+
     }
 
-    public void OpenUI(ComputerAction[] computerActions, string message)
+    public void OpenUI(ComputerAction[] Acts, string message)
     {
-        OpenUI(computerActions);
+        OpenUI(Acts);
         printOut.text = message;
-
-        if (Cursor.visible == false)
-        {
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
-        }
     }
 
     public void OpenUI(Action[] buttonfunctions, string[] messages)
@@ -136,7 +130,7 @@ public class ComputerUIControl : MonoBehaviour
             {
                 buttons[i].gameObject.SetActive(false);
             }
-         
+
         }
 
         IsOpen = true;
@@ -159,8 +153,8 @@ public class ComputerUIControl : MonoBehaviour
         UICanvas.SetActive(false);
         IsOpen = false;
 
-        Cursor.visible= false;
-        Cursor.lockState= CursorLockMode.Locked;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
 
         foreach (Button b in buttons)
         {
@@ -172,4 +166,34 @@ public class ComputerUIControl : MonoBehaviour
 
     }
 
+
+    public void SwitchUI(ComputerAction[] newActs, string message = "System Active")
+    {
+        if (!IsOpen) return;
+
+        printOut.text = message;
+
+
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            int indexHolder = i;
+
+            buttons[i].gameObject.SetActive(true);
+            buttons[i].onClick.RemoveAllListeners();
+
+            if (i < newActs.Length)
+            {
+                buttons[i].onClick.AddListener(() =>
+                {
+                    printOut.text = newActs[indexHolder].PressActionButton();
+                });
+                buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = newActs[i].buttonMsg;
+            }
+            else
+            {
+                buttons[i].gameObject.SetActive(false);
+            }
+            
+        }
+    }
 }
