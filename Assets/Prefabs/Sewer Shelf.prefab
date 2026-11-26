@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1945205770102309269}
   - component: {fileID: 4197355250126457275}
   - component: {fileID: 7775481713161689642}
+  - component: {fileID: 2215291438562975938}
   m_Layer: 0
   m_Name: Platform_Squares (3)
   m_TagString: Untagged
@@ -91,6 +92,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2215291438562975938
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466594590508723108}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.000001, y: 0, z: 4.000001}
+  m_Center: {x: 0, y: 0, z: 0.0000020861626}
 --- !u!1 &2568121033367684260
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +157,7 @@ GameObject:
   - component: {fileID: 7839601044689903191}
   - component: {fileID: 4556324828698867833}
   - component: {fileID: 4415301332469439410}
+  - component: {fileID: 3426794134341965565}
   m_Layer: 0
   m_Name: ShortWall_DarkMetal2_Straight (2)
   m_TagString: Untagged
@@ -215,6 +238,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3426794134341965565
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4645700636155631250}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0000004768373, y: 2.0018516, z: 4.0000005}
+  m_Center: {x: 2.0000007, y: 1.0009258, z: 0.0000018179417}
 --- !u!1 &4932821786272340771
 GameObject:
   m_ObjectHideFlags: 0
