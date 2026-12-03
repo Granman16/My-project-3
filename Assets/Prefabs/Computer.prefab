@@ -127,13 +127,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8f51ff4ddf5054ca881265414df697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::interactableMachine2
-  popUpText: 
+  popUpText: Press E
   hasUI: 0
   Acts:
   - Subject: {fileID: 0}
-    buttonMsg: 
-    successMsg: 
-    failMsg: 
+    buttonMsg: Access Patient Vitals
+    successMsg: Patie
+    failMsg: SECONDWINDOW
     isLocked: 0
   - Subject: {fileID: 0}
     buttonMsg: 

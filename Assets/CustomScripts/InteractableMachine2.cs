@@ -14,6 +14,7 @@ public class interactableMachine2 : MonoBehaviour
     InputHandler handler;
         
     Collider presentCollider;
+
     
     TextMeshProUGUI popUp;
     [SerializeField] string popUpText;
@@ -22,8 +23,6 @@ public class interactableMachine2 : MonoBehaviour
 
     [SerializeField] ComputerAction[] Acts;
     [SerializeField] ComputerAction[] SecondaryActs;
-
-    ComputerUIControl computerUIControl = null;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -62,6 +61,7 @@ public class interactableMachine2 : MonoBehaviour
 
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
+        Debug.Log("Acts Length:" + Acts.Length);
 
 
         for (int i = 0; i < Acts.Length; i++)
@@ -79,14 +79,21 @@ public class interactableMachine2 : MonoBehaviour
             {
                 Acts[delegateIndex].purpose = () =>
                 {
+
                     //ComputerUIControl.LoneInstance.CloseUI();
                     //ComputerUIControl.LoneInstance.OpenUI(SecondaryActs, Acts[delegateIndex].successMsg);
                     ComputerUIControl.LoneInstance.SwitchUI(SecondaryActs, Acts[delegateIndex].successMsg);
                 };
             }
 
+
+            //Debug.Log("Exit button Message: " + Acts[2].buttonMsg);
+            Debug.Log("i button message: " + Acts[i].buttonMsg);
+
             if (Acts[i].buttonMsg == "Exit System")
             {
+                Debug.Log("Delegate Test: " + Acts[delegateIndex].purpose.Method.Name);
+
                 Acts[delegateIndex].purpose = ComputerUIControl.LoneInstance.CloseUI;
             }
 

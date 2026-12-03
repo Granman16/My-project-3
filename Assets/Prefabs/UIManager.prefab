@@ -1243,6 +1243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c729f820e398f49988f9ec59b11c2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerUIControl
+  printOut: {fileID: 0}
 --- !u!1 &5001944595357062829
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,7 +2460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6243632493683331362, guid: f66a02abf3dc13d48bc7769387df6396, type: 3}
       propertyPath: m_Name
-      value: ComputerUI
+      value: ComputerUI 1
       objectReference: {fileID: 0}
     - target: {fileID: 6243632493683331362, guid: f66a02abf3dc13d48bc7769387df6396, type: 3}
       propertyPath: m_IsActive

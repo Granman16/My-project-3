@@ -11,6 +11,7 @@ public class ComputerUIControl : MonoBehaviour
     GameObject player;
     static GameObject UICanvas;
 
+    Action ExitScript;
     Button[] buttons;
     public static ComputerUIControl LoneInstance = null;
 
@@ -51,6 +52,11 @@ public class ComputerUIControl : MonoBehaviour
 
     }
 
+    public void addExitEvent(Action function)
+    {
+        ExitScript += function;
+        Debug.Log("TEST: Exit Event Added");
+    }
 
 
     public bool IsOpen { get; private set; }
@@ -58,7 +64,11 @@ public class ComputerUIControl : MonoBehaviour
     public void OpenUI(ComputerAction[] Acts)
     {
         buttons = UICanvas.GetComponentsInChildren<Button>();
+        Debug.Log("Buttons array size: " + buttons.Length);
         printOut.text = "System Active";
+
+        Debug.Log("Canvas activeSelf: " + UICanvas.activeSelf);
+        Debug.Log("Canvas activeInHierarchy: " + UICanvas.activeInHierarchy);
 
         //player.GetComponent<ControlVitals>().enabled = false;
         player.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
@@ -77,6 +87,9 @@ public class ComputerUIControl : MonoBehaviour
                 buttons[indexHolder].onClick.AddListener(() =>
                 {
                     printOut.text = Acts[indexHolder].PressActionButton();
+                    
+                    ExitScript += Acts[indexHolder].SEOE_functiom;
+                   
                 }
                 );
             }
@@ -163,6 +176,12 @@ public class ComputerUIControl : MonoBehaviour
         }
 
         Debug.Log("CLOSING UI");
+
+        if (ExitScript  != null)
+        {
+            ExitScript();
+            ExitScript = null;
+        }
 
     }
 

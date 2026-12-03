@@ -15,21 +15,26 @@ public class manageUI : MonoBehaviour
     TextMeshProUGUI HealthUI;
 
     GameObject PauseCanvas;
+    GameObject PauseUI;
     GameObject player;
 
     Button[] buttons;
+
+     
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
     void Start()
     {
-        HealthUI = GetComponentInChildren<TextMeshProUGUI>();
+        HealthUI = GameObject.Find("GameUI").GetComponentInChildren<TextMeshProUGUI>();
         playerHandler = GameObject.FindWithTag("Player").GetComponent<InputHandler>();
         UIHandler = GetComponent<UI_InputHander>();
 
         PauseCanvas = GameObject.Find("PauseUI");
         player = GameObject.FindWithTag("Player");
+
+        buttons = PauseCanvas.GetComponentsInChildren<Button>();
         PauseCanvas.SetActive(false);
     }
 
@@ -60,7 +65,7 @@ public class manageUI : MonoBehaviour
         InputSystem.actions.FindActionMap("Player").Disable();
         InputSystem.actions.FindActionMap("UI").Enable();
 
-        buttons = PauseCanvas.GetComponentsInChildren<Button>();
+        PauseCanvas.SetActive(true);
 
         buttons[0].onClick.AddListener(() => Unpause());
         buttons[1].onClick.AddListener(() => {SceneManager.LoadScene(SceneManager.GetActiveScene().name); Unpause();});
@@ -69,7 +74,6 @@ public class manageUI : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        PauseCanvas.SetActive(true);
 
         Debug.Log("PAUSED");
 
