@@ -18,9 +18,12 @@ public class PlayerMovement : MonoBehaviour
     InputHandler movementHandler;
 
     Vector2 direction;
-    bool jumping = false;
+    bool airborne = false;
     bool jumpRequest = false;
     int jpresses = 0;
+
+    float xJump = 0f;
+    float zJump = 0f;
 
     [SerializeField] bool doubleJumpEnabled = false;
         
@@ -47,11 +50,20 @@ public class PlayerMovement : MonoBehaviour
         direction = movementHandler.MoveInput;
 
 
-        if (isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.01f))
+        if (!isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.01f))
         {
-            jpresses = 0;
+            airborne = true;
         }
-        Debug.Log($"Jump press count: {jpresses}");
+        else if (isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.01f) && airborne)
+        {
+            airborne = false;
+            jpresses = 0;
+            xJump = 0f;
+            zJump = 0f;
+        }
+
+
+        //Debug.Log($"Jump press count: {jpresses}");
 
         if (!doubleJumpEnabled)
         {
@@ -72,12 +84,26 @@ public class PlayerMovement : MonoBehaviour
                 verticalMovement += jumpforce;
                 jpresses++;
             }
+            else if (jumpRequest && jpresses < 2)
+            {
+                if (direction.x > 0.7)
+                { xJump += 2.4f; }
+                if (direction.x < -0.7)
+                { xJump -= 2.4f; }
+
+                if (direction.y > 0.7)
+                {
+                    zJump += 2.4f;
+                }
+                if (direction.y < -0.7)
+                { zJump -= 2.4f; }
+            }
             else { verticalMovement = 0; }
             jumpRequest = false;
         }
 
 
-        rb.linearVelocity = new Vector3(speed * direction.x, rb.linearVelocity.y + verticalMovement, direction.y * speed * 0.6f);
+        rb.linearVelocity = new Vector3(speed * direction.x + xJump, rb.linearVelocity.y + verticalMovement, direction.y * speed * 0.6f + zJump);
 
 
         if (direction.sqrMagnitude > 0.7)
