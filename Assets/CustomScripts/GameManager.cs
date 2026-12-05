@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
 {
 
 
-    public int PlayerHealth { get; set; } = 30;
+    public int PlayerHealth { get; set; }
     public static GameManager Instance { get; private set; }
     bool resetHealthNextFrame = false;
 
@@ -29,13 +29,12 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         DontDestroyOnLoad(gameObject);
+        Debug.Log("HEALTH: " + PlayerHealth);
+        PlayerHealth = 30;
+        Debug.Log($"HealthTest: {GameManager.Instance.PlayerHealth}");
 
     }
 
-    public void Pause()
-    {
-
-    }
 
     public void TakeDamage(int change)
     {
@@ -50,7 +49,8 @@ public class GameManager : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.LoadScene("Level1");
+        GameObject.Find("UIManager").GetComponent<manageUI>().isDead = true;
+        resetHealthNextFrame = true;
     }
 
     public void addToInventory(string itemName)
@@ -80,7 +80,7 @@ public class GameManager : MonoBehaviour
 
     public void Update()
     {
-        if (resetHealthNextFrame == true)
+        if (resetHealthNextFrame == true && GameObject.Find("UIManager").GetComponent<manageUI>().paused == false)
         {
             PlayerHealth = 30;
             resetHealthNextFrame = false;
@@ -89,7 +89,6 @@ public class GameManager : MonoBehaviour
         if (PlayerHealth == 0)
         {
             Die();
-            resetHealthNextFrame = true;
         }
 
     }
