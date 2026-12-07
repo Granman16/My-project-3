@@ -414,6 +414,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20b76fb432b419141bcb677b721a33cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Menu_1:
+  - buttonMsg: New Game
+  - buttonMsg: Level Select
+  - buttonMsg: Exit Game
+  Menu_2:
+  - buttonMsg: Level 1
+  - buttonMsg: Level 2
+  - buttonMsg: Level 3
 --- !u!224 &383309306 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5455167793296770506, guid: f66a02abf3dc13d48bc7769387df6396, type: 3}

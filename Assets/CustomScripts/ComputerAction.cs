@@ -3,20 +3,18 @@ using System.Globalization;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[Serializable] public class ComputerAction {
+[Serializable] public class ComputerAction : ButtonAction {
 
-    public Action purpose = null;
     public Func<bool> conditional = null;
 
     [SerializeField] MonoBehaviour Subject;
-    [SerializeField] public string buttonMsg;
     [SerializeField] public string successMsg;
     [SerializeField] public string failMsg;
 
     [SerializeField] public bool isLocked;
 
     [SerializeField] MonoBehaviour ScriptEventOnExit;
-    public Action SEOE_functiom;
+    Action SEOE_functiom;
 
     bool hasBeenPressed = false;
 
