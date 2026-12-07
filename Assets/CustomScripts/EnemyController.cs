@@ -34,6 +34,9 @@ public class EnemyController : MonoBehaviour
     [Tooltip("Starts chasing when the player is closer than this.")]
     [SerializeField] private float detectionRange = 10f;
     [Tooltip("Gives up and returns to patrol when the player is farther than this.")]
+    [SerializeField] private float fieldOfView = 120f;
+    [Tooltip("Horizontal field of view in degrees.")]
+    [Range(0f, 360f)]
     [SerializeField] private float loseRange = 15f;
     [Tooltip("How close the enemy gets to the player before stopping.")]
     [SerializeField] private float chaseStopDistance = 1.5f;
@@ -214,20 +217,41 @@ public class EnemyController : MonoBehaviour
     }
     private bool CanSeePlayer()
     {
-        if (!requireLineOfSight) return true;
-
         Vector3 eye = transform.position + Vector3.up * eyeHeight;
         Vector3 target = player.position + Vector3.up * (eyeHeight * 0.5f);
+
+        // Check whether the player is inside the enemy's field of view.
+        Vector3 directionToPlayer = player.position - transform.position;
+        directionToPlayer.y = 0f;
+
+        if (directionToPlayer.sqrMagnitude <= 0.001f)
+            return true;
+
+        float angleToPlayer = Vector3.Angle(
+            transform.forward,
+            directionToPlayer.normalized);
+
+        if (angleToPlayer > fieldOfView * 0.5f)
+            return false;
+
+        // Check for walls or other objects blocking vision.
+        if (!requireLineOfSight)
+            return true;
+
         Vector3 direction = target - eye;
 
-        if (Physics.Raycast(eye, direction.normalized, out RaycastHit hit, direction.magnitude,
-                visionBlockers, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(
+                eye,
+                direction.normalized,
+                out RaycastHit hit,
+                direction.magnitude,
+                visionBlockers,
+                QueryTriggerInteraction.Ignore))
         {
-            // Visible only if the first thing hit is the player (or part of it).
             return hit.transform == player || hit.transform.IsChildOf(player);
         }
 
-        return true; // nothing in the way
+        return true;
     }
 
     // ---------- Animation ----------
