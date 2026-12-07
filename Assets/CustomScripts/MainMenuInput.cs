@@ -4,25 +4,38 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
 using System.Globalization;
+using Unity.VisualScripting;
+using TMPro;
 
 
 public class MainMenuHandler : MonoBehaviour {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    static MainMenuHandler Instance = null;
+
     static Button[] buttons;
+
+    Action[] Actions_1;
+    Action[] Actions_2;
+
+    [SerializeField] ButtonAction[] Menu_1;
+    [SerializeField] ButtonAction[] Menu_2;
+
 
     static bool UIMapOn = false;
 
     
 
-    static void InitMenu(Action[] actions)
+    static void InitMenu(ButtonAction[] actions)
     {
 
         for (int i = 0; i < buttons.Length; i++)
         {
             int delIndex = i;
             buttons[delIndex].onClick.RemoveAllListeners();
-            buttons[delIndex].onClick.AddListener(() => actions[delIndex]());
+            buttons[delIndex].onClick.AddListener(() => actions[delIndex].purpose());
+
+            buttons[delIndex].GetComponentInChildren<TextMeshProUGUI>().text = actions[delIndex].buttonMsg;
         }
     }
 
@@ -44,13 +57,23 @@ public class MainMenuHandler : MonoBehaviour {
 
     void Awake()
     {
+
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else return;
+
         UIMapOn = true;
         InputSystem.actions.FindActionMap("Player").Disable();
         InputSystem.actions.FindActionMap("UI").Enable();
 
         buttons = GetComponentsInChildren<Button>();
 
-        InitMenu(Menu1);
+        InitActions();
+        InitMenus();
+
+        InitMenu(Menu_1);
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
@@ -58,8 +81,10 @@ public class MainMenuHandler : MonoBehaviour {
 
     // Update is called once per frame
 
-    static Action[] Menu2 = new Action[]
+    void InitActions()
     {
+        Actions_2 = new Action[]
+        {
         () =>
         {
             InitLevel("level1");
@@ -74,24 +99,47 @@ public class MainMenuHandler : MonoBehaviour {
             InitLevel("level3");
         }
 
-    };
+        };
 
-    static Action[] Menu1 = new Action[]
-    {
+        Actions_1 = new Action[]
+        {
         () =>
         {
-                InitLevel("level1");
+             InitLevel("level1");
 
         },
         () =>
         {
-            InitMenu(Menu2);
+            InitMenu(Menu_2);
         },
         () =>
         {
             UnityEditor.EditorApplication.isPlaying = false;
         }
 
-    };
+        };
+
+
+    }
+
+    void InitMenus()
+    {
+        if (Actions_1.Length != Menu_1.Length || Actions_2.Length != Menu_2.Length)
+        { Debug.Log("ERROR: Action Lists and Menus must be of equal length"); return; }
+
+        int delIndex;
+
+        for (int i = 0; i < Actions_1.Length; i++)
+        {
+            delIndex = i;
+            Menu_1[delIndex].purpose = Actions_1[delIndex];
+        }
+
+        for (int i = 0; i < Actions_2.Length; i++)
+        {
+            delIndex=i;
+            Menu_2[delIndex].purpose = Actions_2[delIndex];
+        }
+    }
 
 }

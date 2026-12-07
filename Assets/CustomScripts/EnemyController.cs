@@ -16,6 +16,8 @@ public class EnemyController : MonoBehaviour
         Attacking
     }
 
+    public LODGroup lodGroup;
+
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
     [Header("References")]
@@ -55,6 +57,8 @@ public class EnemyController : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
+
+        lodGroup = GetComponent<LODGroup>();
 
         if (player == null)
         {
