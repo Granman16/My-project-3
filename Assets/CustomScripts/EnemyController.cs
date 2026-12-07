@@ -16,7 +16,6 @@ public class EnemyController : MonoBehaviour
         Attacking
     }
 
-    public LODGroup lodGroup;
 
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
