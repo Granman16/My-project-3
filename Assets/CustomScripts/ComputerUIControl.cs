@@ -87,9 +87,7 @@ public class ComputerUIControl : MonoBehaviour
                 buttons[indexHolder].onClick.AddListener(() =>
                 {
                     printOut.text = Acts[indexHolder].PressActionButton();
-                    
-                    ExitScript += Acts[indexHolder].SEOE_functiom;
-                   
+                                       
                 }
                 );
             }
