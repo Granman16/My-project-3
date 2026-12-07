@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
@@ -9,14 +10,18 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
+
+    public LODGroup lodGroup;
+
     private enum State 
     { 
         Patrol, 
         Chase,
-        Attacking
+        Attacking,
+
+        Init
     }
 
-    public LODGroup lodGroup;
 
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
@@ -34,7 +39,7 @@ public class EnemyController : MonoBehaviour
     [Tooltip("Starts chasing when the player is closer than this.")]
     [SerializeField] private float detectionRange = 10f;
     [Tooltip("Gives up and returns to patrol when the player is farther than this.")]
-    [SerializeField] private float loseRange = 15f;
+    [SerializeField] private float loseRange = 18f;
     [Tooltip("How close the enemy gets to the player before stopping.")]
     [SerializeField] private float chaseStopDistance = 1.5f;
     [SerializeField] private bool requireLineOfSight = true;
@@ -48,7 +53,7 @@ public class EnemyController : MonoBehaviour
 
     private NavMeshAgent _agent;
     private Animator _animator;
-    private State _state = State.Patrol;
+    private State _state = State.Init;
     private int _currentPatrolIndex;
     private bool _isWaiting;
     private bool _isAttacking;
@@ -66,12 +71,14 @@ public class EnemyController : MonoBehaviour
             if (found != null) player = found.transform;
             else Debug.LogWarning($"{name}: no object tagged 'Player' found, enemy will only patrol.", this);
         }
+
+        lodGroup = GetComponent<LODGroup>();
+        Debug.Log("LODgroup: " + lodGroup);
     }
 
     private void Start()
     {
         _agent.autoBraking = true;
-        StartPatrol();
     }
 
     private void OnDisable()
@@ -80,7 +87,15 @@ public class EnemyController : MonoBehaviour
         _isWaiting = false;
 
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
+            _agent.isStopped = true;
+    }
+
+    private void OnEnable()
+    {
+        if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = false;
+
+        _agent.isStopped = false;
     }
 
     private void Update()
@@ -112,6 +127,9 @@ public class EnemyController : MonoBehaviour
         if (_state == State.Patrol && distanceToPlayer <= detectionRange && CanSeePlayer())
             StartChase();
         else if (_state == State.Chase && distanceToPlayer > loseRange)
+            StartPatrol();
+        
+        if (_state == State.Init)
             StartPatrol();
     }
 
