@@ -29,7 +29,7 @@ public class CompTrigger : Interactable_generic
 
             //collider.enabled = true;
             controller.enabled = true;
-            gameObject.GetComponent<EnemyController>().lodGroup.ForceLOD(0);
+            gameObject.GetComponent<EnemyController>().GetComponent<LODGroup>().ForceLOD(0);
 
 
 
