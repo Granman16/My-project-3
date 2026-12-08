@@ -23,9 +23,7 @@ public class interactableMachine : MonoBehaviour
     [SerializeField] Interactable_generic[] subjects;
     [SerializeField] bool[] locks;
 
-    ComputerUIControl computerUIControl = null;
-
-    ComputerAction[] computerActions;
+    ComputerUIControl computerUIControl;
 
     Action[] buttonActions;
     [SerializeField] string[] messages;
@@ -62,7 +60,7 @@ public class interactableMachine : MonoBehaviour
 
     void Start()
     {
-        buttonActions = new Action[subjects.Length + 1];
+        buttonActions = new Action[messages.Length];
 
 
         popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
@@ -70,30 +68,26 @@ public class interactableMachine : MonoBehaviour
         Debug.Log("Text:" + popUp);
         popUp.enabled = false;
 
+        computerUIControl = GetComponentInParent<ComputerUIControl>();
 
         for (int i = 0; i < subjects.Length; i++)
         {
             if (i < locks.Length && locks[i] == false)
             {
-                int delegateIndex = i;
-                buttonActions[delegateIndex] = subjects[i].RequestAction;
+                buttonActions[i] = subjects[i].RequestAction;
             }
             else
             {
                 int delegateIndex = i;
-                buttonActions[delegateIndex] = () =>
+                buttonActions[i] = () =>
                 {
                     if (GameManager.Instance.checkInventory("KeyCard1")) { subjects[delegateIndex].RequestAction(); }
-                    else if (!hasUI) { popUp.text = "You need a Keycard to do this!"; }
-                    else { }
+                    else { popUp.text = "You need a Keycard to do this!"; }
                 };
             }
         }
 
-        if (hasUI)
-        {
-            buttonActions[subjects.Length] = ComputerUIControl.LoneInstance.CloseUI;
-        }
+        buttonActions[subjects.Length] = GetComponentInParent<ComputerUIControl>().CloseUI;
 
 
 
@@ -104,11 +98,11 @@ public class interactableMachine : MonoBehaviour
         if (inProximity && handler.interactInput)
         {
             if (!hasUI) { subjects[0].RequestAction(); }
-            else if (ComputerUIControl.LoneInstance.IsOpen == false)
+            else if (computerUIControl.IsOpen == false)
             {
                 Debug.Log("OPENING UI");
 
-                ComputerUIControl.LoneInstance.OpenUI(buttonActions, messages);
+                computerUIControl.OpenUI(buttonActions, messages);
             }
 
         }

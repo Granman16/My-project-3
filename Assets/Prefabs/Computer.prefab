@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2129533493437872563}
   - component: {fileID: 1021150746583327964}
   - component: {fileID: 7583769583012949620}
-  - component: {fileID: 3250969539196127244}
+  - component: {fileID: 6025314813473925786}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -115,7 +115,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3250969539196127244
+--- !u!114 &6025314813473925786
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -124,28 +124,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 294225196108503302}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f8f51ff4ddf5054ca881265414df697, type: 3}
+  m_Script: {fileID: 11500000, guid: 9737c2878bf8f994a9924430531190a9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine2
-  popUpText: Press E
-  hasUI: 0
-  Acts:
-  - Subject: {fileID: 0}
-    buttonMsg: Access Patient Vitals
-    successMsg: Patie
-    failMsg: SECONDWINDOW
-    isLocked: 0
-  - Subject: {fileID: 0}
-    buttonMsg: 
-    successMsg: 
-    failMsg: 
-    isLocked: 0
-  SecondaryActs:
-  - Subject: {fileID: 0}
-    buttonMsg: 
-    successMsg: 
-    failMsg: 
-    isLocked: 0
+  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine
+  popUpText: 
+  subject: {fileID: 0}
 --- !u!1001 &5231606222694347981
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -252,7 +235,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31c729f820e398f49988f9ec59b11c2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  printOut: {fileID: 0}
 --- !u!4 &5697299103358522150 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ed0d710ed2d6ec145a1275f89da67e97, type: 3}
