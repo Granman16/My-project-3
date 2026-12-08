@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 9209932248796713817}
   - component: {fileID: 7042058577772794561}
   - component: {fileID: 3109637791273167008}
+  - component: {fileID: -245690974585857768}
   m_Layer: 0
   m_Name: SideCamera
   m_TagString: MainCamera
@@ -151,4 +152,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamFollow2
   target: {fileID: 0}
-  offset: {x: 0, y: 2, z: -3}
+  posOffset: {x: 0, y: 2, z: -3}
+--- !u!45 &-245690974585857768
+Skybox:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9123167291267816267}
+  m_Enabled: 1
+  m_CustomSkybox: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
