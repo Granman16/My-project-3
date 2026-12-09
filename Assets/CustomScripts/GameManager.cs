@@ -69,13 +69,8 @@ public class GameManager : MonoBehaviour
 
     public void removeFromInventory(string itemName)
     {
-        foreach (string item in inventory)
-        {
-            if (item == itemName)
-            {
-                inventory.Remove(itemName);
-            }
-        }
+        // Removing inside a foreach over the same list throws an error, so use RemoveAll.
+        inventory.RemoveAll(item => item == itemName);
     }
 
     public void Update()

@@ -26,7 +26,45 @@ public class PlayerMovement : MonoBehaviour
     float zJump = 0f;
 
     [SerializeField] bool doubleJumpEnabled = false;
-        
+
+    // Slow zones (e.g. WaterZone) register here; the slowest one wins.
+    readonly System.Collections.Generic.Dictionary<UnityEngine.Object, float> speedModifiers =
+        new System.Collections.Generic.Dictionary<UnityEngine.Object, float>();
+
+    public float SpeedMultiplier
+    {
+        get
+        {
+            float m = 1f;
+            foreach (float v in speedModifiers.Values)
+                m = Mathf.Min(m, v);
+            return m;
+        }
+    }
+
+    public void AddSpeedModifier(UnityEngine.Object source, float multiplier) => speedModifiers[source] = multiplier;
+    public void RemoveSpeedModifier(UnityEngine.Object source) => speedModifiers.Remove(source);
+
+    // Same idea for jumping. Values are JUMP HEIGHT multipliers (0.2 = 20% as high).
+    readonly System.Collections.Generic.Dictionary<UnityEngine.Object, float> jumpModifiers =
+        new System.Collections.Generic.Dictionary<UnityEngine.Object, float>();
+
+    // Jump height grows with the square of jump speed, so scale the jump
+    // speed by the square root to get the requested height.
+    float JumpVelocityMultiplier
+    {
+        get
+        {
+            float h = 1f;
+            foreach (float v in jumpModifiers.Values)
+                h = Mathf.Min(h, v);
+            return Mathf.Sqrt(Mathf.Max(h, 0f));
+        }
+    }
+
+    public void AddJumpModifier(UnityEngine.Object source, float heightMultiplier) => jumpModifiers[source] = heightMultiplier;
+    public void RemoveJumpModifier(UnityEngine.Object source) => jumpModifiers.Remove(source);
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -70,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (jumpRequest && isGrounded(playerCollider.transform, playerCollider.bounds.extents.y + 0.1f))
             {
-                verticalMovement += jumpforce;
+                verticalMovement += jumpforce * JumpVelocityMultiplier;
                 jpresses++;
             }
             else { verticalMovement = 0; }
@@ -81,29 +119,30 @@ public class PlayerMovement : MonoBehaviour
         {
             if (jumpRequest && jpresses < 1)
             {
-                verticalMovement += jumpforce;
+                verticalMovement += jumpforce * JumpVelocityMultiplier;
                 jpresses++;
             }
             else if (jumpRequest && jpresses < 2)
             {
                 if (direction.x > 0.7)
-                { xJump += 2.4f; }
+                { xJump += 2.4f * JumpVelocityMultiplier; }
                 if (direction.x < -0.7)
-                { xJump -= 2.4f; }
+                { xJump -= 2.4f * JumpVelocityMultiplier; }
 
                 if (direction.y > 0.7)
                 {
-                    zJump += 2.4f;
+                    zJump += 2.4f * JumpVelocityMultiplier;
                 }
                 if (direction.y < -0.7)
-                { zJump -= 2.4f; }
+                { zJump -= 2.4f * JumpVelocityMultiplier; }
             }
             else { verticalMovement = 0; }
             jumpRequest = false;
         }
 
 
-        rb.linearVelocity = new Vector3(speed * direction.x + xJump, rb.linearVelocity.y + verticalMovement, direction.y * speed * 0.6f + zJump);
+        float moveSpeed = speed * SpeedMultiplier;
+        rb.linearVelocity = new Vector3(moveSpeed * direction.x + xJump, rb.linearVelocity.y + verticalMovement, direction.y * moveSpeed * 0.6f + zJump);
 
 
         if (direction.sqrMagnitude > 0.7)
@@ -120,7 +159,8 @@ public class PlayerMovement : MonoBehaviour
     {
         bool grounded = false;
         RaycastHit hit;
-        if (Physics.Raycast(T.position, Vector3.down, out hit, dist))
+        // Ignore trigger colliders (water, jumpscare, portals) so they don't count as ground.
+        if (Physics.Raycast(T.position, Vector3.down, out hit, dist, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             float angle = Vector3.Angle(hit.normal, Vector3.up);
             grounded = angle <= 30;

@@ -106,8 +106,15 @@ public class EnemyController : MonoBehaviour
     {
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = false;
+    }
 
-        _agent.isStopped = false;
+    // Distance on the ground only, so the player's pivot height doesn't
+    // push them out of attack range.
+    private float FlatDistanceToPlayer()
+    {
+        Vector3 offset = player.position - transform.position;
+        offset.y = 0f;
+        return offset.magnitude;
     }
 
     private void Update()
@@ -164,7 +171,9 @@ public class EnemyController : MonoBehaviour
         _attackRoutine = null;
         _isWaiting = false;
         _agent.isStopped = false;
-        _agent.stoppingDistance = chaseStopDistance;
+        // Must stop INSIDE attack range, or the zombie halts just out of reach
+        // and never attacks (chaseStopDistance 1.5 > attackRange 1.2 did exactly that).
+        _agent.stoppingDistance = Mathf.Min(chaseStopDistance, attackRange * 0.8f);
         _state = State.Chase;
     }
 
@@ -233,9 +242,7 @@ public class EnemyController : MonoBehaviour
     {
         _agent.SetDestination(player.position);
 
-        float distanceToPlayer = Vector3.Distance(
-            transform.position,
-            player.position);
+        float distanceToPlayer = FlatDistanceToPlayer();
 
         if (distanceToPlayer <= attackRange)
         {
@@ -263,9 +270,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        float distanceToPlayer = Vector3.Distance(
-            transform.position,
-            player.position);
+        float distanceToPlayer = FlatDistanceToPlayer();
 
         if (distanceToPlayer > attackRange)
         {
@@ -304,30 +309,24 @@ public class EnemyController : MonoBehaviour
     {
         while (player != null &&
                _state == State.Attacking &&
-               Vector3.Distance(transform.position, player.position)
-                   <= attackRange)
+               FlatDistanceToPlayer() <= attackRange)
         {
-            ControlVitals vitals =
-                player.GetComponentInParent<ControlVitals>();
-
-            if (vitals == null)
-            {
-                Debug.LogWarning(
-                    "The player does not have a ControlVitals component.",
-                    player);
-
-                break;
-            }
-
-            attackAnimator.SetTrigger(attackTrigger);
+            if (attackAnimator != null)
+                attackAnimator.SetTrigger(attackTrigger);
 
             yield return new WaitForSeconds(attackDamageDelay);
 
-            if (player != null &&
-                Vector3.Distance(transform.position, player.position)
-                    <= attackRange)
+            if (player != null && FlatDistanceToPlayer() <= attackRange)
             {
-                vitals.TakeDamage(attackDamage);
+                // ControlVitals only forwards to GameManager, and the player
+                // prefab doesn't have it, so fall back to GameManager directly.
+                ControlVitals vitals = player.GetComponentInParent<ControlVitals>();
+                if (vitals != null)
+                    vitals.TakeDamage(attackDamage);
+                else if (GameManager.Instance != null)
+                    GameManager.Instance.TakeDamage(attackDamage);
+                else
+                    Debug.LogWarning("Enemy hit the player but there is no GameManager in the scene.", this);
             }
 
             yield return new WaitForSeconds(attackCooldown);

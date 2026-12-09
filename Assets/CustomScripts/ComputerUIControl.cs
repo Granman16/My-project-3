@@ -61,6 +61,13 @@ public class ComputerUIControl : MonoBehaviour
 
     public bool IsOpen { get; private set; }
 
+    // Writes a line to the terminal screen (e.g. "You need a Keycard to do this!").
+    public void ShowMessage(string message)
+    {
+        if (printOut != null)
+            printOut.text = message;
+    }
+
     public void OpenUI(ComputerAction[] Acts)
     {
         buttons = UICanvas.GetComponentsInChildren<Button>();
