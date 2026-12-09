@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
@@ -8,7 +7,6 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
-
     public LODGroup lodGroup;
 
     private enum State
@@ -68,7 +66,6 @@ public class EnemyController : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
-        lodGroup = GetComponent<LODGroup>();
 
         if (attackAnimator == null)
             attackAnimator = _animator;
@@ -84,8 +81,6 @@ public class EnemyController : MonoBehaviour
                     $"{name}: no object tagged 'Player' found.",
                     this);
         }
-
-       
     }
 
     private void Start()
@@ -107,8 +102,6 @@ public class EnemyController : MonoBehaviour
     {
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = false;
-
-        _agent.isStopped = false;
     }
 
     private void Update()
@@ -153,9 +146,6 @@ public class EnemyController : MonoBehaviour
         if (_state == State.Patrol && distanceToPlayer <= detectionRange && CanSeePlayer())
             StartChase();
         else if (_state == State.Chase && distanceToPlayer > loseRange)
-            StartPatrol();
-
-        if (_state == State.Init)
             StartPatrol();
     }
 
@@ -342,20 +332,41 @@ public class EnemyController : MonoBehaviour
     }
     private bool CanSeePlayer()
     {
-        if (!requireLineOfSight) return true;
-
         Vector3 eye = transform.position + Vector3.up * eyeHeight;
         Vector3 target = player.position + Vector3.up * (eyeHeight * 0.5f);
+
+        // Check whether the player is inside the enemy's field of view.
+        Vector3 directionToPlayer = player.position - transform.position;
+        directionToPlayer.y = 0f;
+
+        if (directionToPlayer.sqrMagnitude <= 0.001f)
+            return true;
+
+        float angleToPlayer = Vector3.Angle(
+            transform.forward,
+            directionToPlayer.normalized);
+
+        if (angleToPlayer > fieldOfView * 0.5f)
+            return false;
+
+        // Check for walls or other objects blocking vision.
+        if (!requireLineOfSight)
+            return true;
+
         Vector3 direction = target - eye;
 
-        if (Physics.Raycast(eye, direction.normalized, out RaycastHit hit, direction.magnitude,
-                visionBlockers, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(
+                eye,
+                direction.normalized,
+                out RaycastHit hit,
+                direction.magnitude,
+                visionBlockers,
+                QueryTriggerInteraction.Ignore))
         {
-            // Visible only if the first thing hit is the player (or part of it).
             return hit.transform == player || hit.transform.IsChildOf(player);
         }
 
-        return true; // nothing in the way
+        return true;
     }
 
     // ---------- Animation ----------
