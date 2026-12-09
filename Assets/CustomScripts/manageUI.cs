@@ -28,6 +28,8 @@ public class manageUI : MonoBehaviour
     Action[] PauseActions;
     Action[] DeathActions;
 
+    TextMeshProUGUI popUp;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
@@ -61,6 +63,8 @@ public class manageUI : MonoBehaviour
         PauseCanvas = GameObject.Find("PauseUI");
         DeathCanvas = GameObject.Find("DeathUI");
         player = GameObject.FindWithTag("Player");
+        popUp = GameObject.Find("PopUpUI").GetComponentInChildren<TextMeshProUGUI>();
+        popUp.enabled = false;
 
         PauseCanvas.SetActive(false);
         DeathCanvas.SetActive(false);

@@ -15835,7 +15835,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108a0e8d633959c42a59bd90a336d69e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  destinationScene: level1
+  destinationScene: level3
 --- !u!1001 &2005817942
 PrefabInstance:
   m_ObjectHideFlags: 0
