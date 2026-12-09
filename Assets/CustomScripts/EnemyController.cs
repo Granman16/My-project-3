@@ -8,9 +8,6 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
-
-    public LODGroup lodGroup;
-
     private enum State
     {
         Patrol,
@@ -68,7 +65,9 @@ public class EnemyController : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
-        lodGroup = GetComponent<LODGroup>();
+
+        if (attackAnimator == null)
+            attackAnimator = _animator;
 
         if (attackAnimator == null)
             attackAnimator = _animator;
@@ -100,6 +99,12 @@ public class EnemyController : MonoBehaviour
         _isWaiting = false;
         _attackRoutine = null;
 
+        if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
+            _agent.isStopped = true;
+    }
+
+    private void OnEnable()
+    {
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = true;
     }
@@ -281,6 +286,65 @@ public class EnemyController : MonoBehaviour
 
         if (_attackRoutine == null)
             _attackRoutine = StartCoroutine(AttackLoop());
+    }
+
+    private IEnumerator AttackLoop()
+    {
+        while (player != null &&
+               _state == State.Attacking &&
+               Vector3.Distance(transform.position, player.position)
+                   <= attackRange)
+        {
+            ControlVitals vitals =
+                player.GetComponentInParent<ControlVitals>();
+
+            if (vitals == null)
+            {
+                Debug.LogWarning(
+                    "The player does not have a ControlVitals component.",
+                    player);
+
+                break;
+            }
+
+            attackAnimator.SetTrigger(attackTrigger);
+
+            yield return new WaitForSeconds(attackDamageDelay);
+
+            if (player != null &&
+                Vector3.Distance(transform.position, player.position)
+                    <= attackRange)
+            {
+                vitals.TakeDamage(attackDamage);
+            }
+
+            yield return new WaitForSeconds(attackCooldown);
+        }
+
+        _attackRoutine = null;
+
+        if (player != null && _state == State.Attacking)
+        {
+            _state = State.Chase;
+            _agent.isStopped = false;
+        }
+    }
+
+    private void FacePlayer()
+    {
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            10f * Time.deltaTime);
     }
 
     private IEnumerator AttackLoop()
