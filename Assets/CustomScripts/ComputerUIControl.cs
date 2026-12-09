@@ -48,6 +48,9 @@ public class ComputerUIControl : MonoBehaviour
             }
 
             UICanvas.SetActive(false);
+
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
         }
 
     }

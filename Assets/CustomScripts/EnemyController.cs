@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
@@ -69,9 +68,6 @@ public class EnemyController : MonoBehaviour
         if (attackAnimator == null)
             attackAnimator = _animator;
 
-        if (attackAnimator == null)
-            attackAnimator = _animator;
-
         if (player == null)
         {
             GameObject found = GameObject.FindGameObjectWithTag("Player");
@@ -83,8 +79,6 @@ public class EnemyController : MonoBehaviour
                     $"{name}: no object tagged 'Player' found.",
                     this);
         }
-
-       
     }
 
     private void Start()
@@ -159,9 +153,6 @@ public class EnemyController : MonoBehaviour
         if (_state == State.Patrol && distanceToPlayer <= detectionRange && CanSeePlayer())
             StartChase();
         else if (_state == State.Chase && distanceToPlayer > loseRange)
-            StartPatrol();
-        
-        if (_state == State.Init)
             StartPatrol();
     }
 
@@ -286,25 +277,6 @@ public class EnemyController : MonoBehaviour
             _attackRoutine = StartCoroutine(AttackLoop());
     }
 
-    
-
-    private void FacePlayer()
-    {
-        Vector3 direction = player.position - transform.position;
-        direction.y = 0f;
-
-        if (direction.sqrMagnitude <= 0.001f)
-            return;
-
-        Quaternion targetRotation =
-            Quaternion.LookRotation(direction);
-
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            targetRotation,
-            10f * Time.deltaTime);
-    }
-
     private IEnumerator AttackLoop()
     {
         while (player != null &&
@@ -341,6 +313,22 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    private void FacePlayer()
+    {
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetRotation,
+            10f * Time.deltaTime);
+    }
     private bool CanSeePlayer()
     {
         Vector3 eye = transform.position + Vector3.up * eyeHeight;
