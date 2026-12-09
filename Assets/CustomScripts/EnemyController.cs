@@ -36,10 +36,7 @@ public class EnemyController : MonoBehaviour
     [Range(0f, 360f)]
     [SerializeField] private float fieldOfView = 120f;
     [Tooltip("Gives up and returns to patrol when the player is farther than this.")]
-    [SerializeField] private float fieldOfView = 120f;
-    [Tooltip("Horizontal field of view in degrees.")]
-    [Range(0f, 360f)]
-    [SerializeField] private float loseRange = 15f;
+    [SerializeField] private float loseRange = 18f;
     [Tooltip("How close the enemy gets to the player before stopping.")]
     [SerializeField] private float chaseStopDistance = 1.5f;
     [SerializeField] private bool requireLineOfSight = true;
@@ -60,7 +57,7 @@ public class EnemyController : MonoBehaviour
 
     private NavMeshAgent _agent;
     private Animator _animator;
-    private State _state = State.Patrol;
+    private State _state = State.Init;
     private int _currentPatrolIndex;
     private bool _isWaiting;
     private bool _isAttacking;
@@ -90,7 +87,6 @@ public class EnemyController : MonoBehaviour
     private void Start()
     {
         _agent.autoBraking = true;
-        StartPatrol();
     }
 
     private void OnDisable()
@@ -99,6 +95,12 @@ public class EnemyController : MonoBehaviour
         _isWaiting = false;
         _attackRoutine = null;
 
+        if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
+            _agent.isStopped = true;
+    }
+
+    private void OnEnable()
+    {
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = false;
     }
