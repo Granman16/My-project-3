@@ -93,7 +93,7 @@ public class TransformableObject : Interactable_generic
             speed = (position1 - position2).magnitude * Time.fixedDeltaTime / animationTime;
             rb.position = Vector3.MoveTowards(transform.position, position1, speed);
 
-            //Debug.Log($"FixedTime interval {Time.fixedDeltaTime}");
+            Debug.Log($"FixedTime interval {Time.fixedDeltaTime}");
 
             if (transform.position == position1)
             {
@@ -101,8 +101,8 @@ public class TransformableObject : Interactable_generic
 
                 if (requestAction || discreteMovement)
                 {
-                    eventActive = false; requestAction = false; //Debug.Log("EVENT END, CONDITIONAL1");
-                    //Debug.Log($"requestAction: {requestAction}, eventActive: {eventActive}");
+                    eventActive = false; requestAction = false; Debug.Log("EVENT END, CONDITIONAL1");
+                    Debug.Log($"requestAction: {requestAction}, eventActive: {eventActive}");
                 }
             }
 

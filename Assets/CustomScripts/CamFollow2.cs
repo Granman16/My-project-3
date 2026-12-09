@@ -3,9 +3,6 @@ using UnityEngine;
 public class CamFollow2 : MonoBehaviour
 {
     public Transform target;
-    bool maxBackReached = false;
-    float maxBack = 5f;
-    Vector3 maxTargPos;
 
     public Vector3 posOffset = new Vector3(0, 2f, -3);
 
@@ -24,29 +21,8 @@ public class CamFollow2 : MonoBehaviour
         float xAngle = Mathf.Atan2(posOffset.y, -posOffset.z) * Mathf.Rad2Deg;
         float yAngle = Mathf.Atan2(posOffset.x, -posOffset.z) * Mathf.Rad2Deg;
 
-        //if (transform.position.z < -maxBack)
-        //{
-         //   maxBackReached = true;
-         //   maxTargPos = target.position;
-        //}
-
-        //if (target.position.z > maxTargPos.z)
-        //{
-            //maxBackReached = false;
-        //}
-
-
-        //if (maxBackReached)
-        //{
-            //transform.position = new Vector3(target.position.x + posOffset.x, target.position.y + posOffset.y, -maxBack);
-        //}
-
-        //else
-        //{
-
-            transform.position = target.position + posOffset;
-
-            transform.rotation = Quaternion.Euler(new Vector3(xAngle, yAngle, 0));
-        //}
+        transform.position = target.position + posOffset;
+        
+        transform.rotation = Quaternion.Euler(new Vector3(xAngle, yAngle, 0));
     }
 }
