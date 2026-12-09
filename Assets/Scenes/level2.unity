@@ -3918,6 +3918,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee6d791ca3e69704a94305e9b4294d68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlVitals
+--- !u!4 &457845073 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
+  m_PrefabInstance: {fileID: 1257423291}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &471700793 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 26d7e4ea54b9fa64eaf074b41f1e4e0e, type: 3}
@@ -8829,6 +8834,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d520be1abad7c045926757e5c43e9ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompTrigger
+--- !u!205 &1092203390 stripped
+LODGroup:
+  m_CorrespondingSourceObject: {fileID: 4169813866659020456, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+  m_PrefabInstance: {fileID: 1251576974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1092203391 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2982531821151327139, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+  m_PrefabInstance: {fileID: 1251576974}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1093995790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9676,6 +9691,26 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 457845073}
+    - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: lodGroup
+      value: 
+      objectReference: {fileID: 1092203390}
+    - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: loseRange
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: attackRange
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: attackAnimator
+      value: 
+      objectReference: {fileID: 1092203391}
     - target: {fileID: 8417201984163779427, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_Name
       value: skinless zombie
@@ -9706,7 +9741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.153158
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalRotation.x
@@ -9714,7 +9749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.98820174
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -9726,7 +9761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -162.38
       objectReference: {fileID: 0}
     - target: {fileID: 9188530949262658009, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -9762,7 +9797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.18
+      value: 6.8
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9770,7 +9805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.14
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalRotation.w
