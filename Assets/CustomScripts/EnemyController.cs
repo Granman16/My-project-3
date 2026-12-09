@@ -7,8 +7,6 @@ using UnityEngine.Serialization;
 [RequireComponent(typeof(Animator))]
 public class EnemyController : MonoBehaviour
 {
-    public LODGroup lodGroup;
-
     private enum State
     {
         Patrol,
