@@ -2314,7 +2314,7 @@ MonoBehaviour:
     failMsg: 'Error: Cannot raise Platform'
     isLocked: 0
     ScriptEventOnExit: {fileID: 0}
-  - buttonMsg: Open Door to Engine Bay
+  - buttonMsg: Open Door to Med Bay
     Subject: {fileID: 10204505}
     successMsg: Door C1 Open
     failMsg: 'Error: Keycard Required'
