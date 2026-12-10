@@ -73,14 +73,6 @@ public class interactableMachineOld : MonoBehaviour
 
         for (int i = 0; i < subjects.Length; i++)
         {
-            // An empty Subjects slot used to crash Start(), which left every button dead.
-            if (subjects[i] == null)
-            {
-                Debug.LogWarning($"{name}: Subjects element {i} is empty. Drag the object it should control (e.g. the door) into it.", this);
-                buttonActions[i] = () => { };
-                continue;
-            }
-
             if (i < locks.Length && locks[i] == false)
             {
                 int delegateIndex = i;
@@ -91,13 +83,9 @@ public class interactableMachineOld : MonoBehaviour
                 int delegateIndex = i;
                 buttonActions[delegateIndex] = () =>
                 {
-                    if (GameManager.Instance.checkInventory("KeyCard1"))
-                    {
-                        subjects[delegateIndex].RequestAction();
-                        if (hasUI) ComputerUIControl.LoneInstance.ShowMessage("Keycard accepted.");
-                    }
+                    if (GameManager.Instance.checkInventory("KeyCard1")) { subjects[delegateIndex].RequestAction(); }
                     else if (!hasUI) { popUp.text = "You need a Keycard to do this!"; }
-                    else { ComputerUIControl.LoneInstance.ShowMessage("ACCESS DENIED - You need a Keycard to do this!"); }
+                    else { }
                 };
             }
         }
@@ -115,9 +103,7 @@ public class interactableMachineOld : MonoBehaviour
     {
         if (inProximity && handler.interactInput)
         {
-            // No screen: run the first action directly. Going through buttonActions
-            // keeps the keycard check (calling the subject directly skipped the lock).
-            if (!hasUI) { if (buttonActions.Length > 0 && buttonActions[0] != null) buttonActions[0](); }
+            if (!hasUI) { subjects[0].RequestAction(); }
             else if (ComputerUIControl.LoneInstance.IsOpen == false)
             {
                 Debug.Log("OPENING UI");
