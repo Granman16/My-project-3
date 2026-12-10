@@ -50,6 +50,10 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Animator attackAnimator;
     [SerializeField] private string attackTrigger = "Attack";
 
+    [Header("Animation")]
+    [Tooltip("Plays every animation this many times faster. Does NOT change how fast the zombie moves (that's the NavMeshAgent Speed).")]
+    [SerializeField, Range(0.1f, 5f)] private float animationSpeed = 2.5f;
+
     private Coroutine _attackRoutine;
 
 
@@ -67,6 +71,12 @@ public class EnemyController : MonoBehaviour
 
         if (attackAnimator == null)
             attackAnimator = _animator;
+
+        // The NavMeshAgent does the moving. With root motion on, faster
+        // animations would also move the zombie faster, so keep it off.
+        if (_animator != null) _animator.applyRootMotion = false;
+        if (attackAnimator != null) attackAnimator.applyRootMotion = false;
+        ApplyAnimationSpeed();
 
         if (player == null)
         {
@@ -286,7 +296,8 @@ public class EnemyController : MonoBehaviour
             if (attackAnimator != null)
                 attackAnimator.SetTrigger(attackTrigger);
 
-            yield return new WaitForSeconds(attackDamageDelay);
+            // The swing plays faster, so land the hit sooner to match it.
+            yield return new WaitForSeconds(attackDamageDelay / Mathf.Max(animationSpeed, 0.01f));
 
             if (player != null && FlatDistanceToPlayer() <= attackRange)
             {
@@ -370,8 +381,16 @@ public class EnemyController : MonoBehaviour
 
     // ---------- Animation ----------
 
+    private void ApplyAnimationSpeed()
+    {
+        if (_animator != null) _animator.speed = animationSpeed;
+        if (attackAnimator != null) attackAnimator.speed = animationSpeed;
+    }
+
     private void UpdateAnimations()
     {
+        ApplyAnimationSpeed(); // so changing it in the Inspector during Play updates live
+
         bool isWalking = _agent.velocity.sqrMagnitude > 0.01f;
         _animator.SetBool(IsWalkingHash, isWalking);
     }
