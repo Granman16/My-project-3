@@ -491,6 +491,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2797396681679443315, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
+      propertyPath: m_Speed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6470517036969166590, guid: e38a13c63f1e5ff4993caa5d5ad9ed9d, type: 3}
       propertyPath: animationSpeed
       value: 5
@@ -7078,7 +7082,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -43.44
+      value: -30.11
       objectReference: {fileID: 0}
     - target: {fileID: 6821374136493750167, guid: 5939bbb3183b6b142bafffa04bf63dff, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15308,7 +15312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68658a70c7d83f34e9ee8daa86f8ae33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaterZone
-  speedMultiplier: 0.575
+  speedMultiplier: 0.751
   jumpHeightMultiplier: 0.15
 --- !u!65 &995975540
 BoxCollider:
@@ -20493,7 +20497,7 @@ Transform:
   m_GameObject: {fileID: 1352833326}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -44.83, y: 27.83, z: -43.22}
+  m_LocalPosition: {x: -44.83, y: 27.83, z: -28.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
