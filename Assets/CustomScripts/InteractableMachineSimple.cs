@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class interactableMachine : MonoBehaviour
+public class interactableMachineSimple : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
