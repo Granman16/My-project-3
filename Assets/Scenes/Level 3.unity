@@ -7878,7 +7878,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4407376199096997079, guid: c3ff4f2ff167c2647bda04f26c45132d, type: 3}
   m_PrefabInstance: {fileID: 504978479}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &467483611
+--- !u!114 &467483616
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7887,17 +7887,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 467483605}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9737c2878bf8f994a9924430531190a9, type: 3}
+  m_Script: {fileID: 11500000, guid: 8f8f51ff4ddf5054ca881265414df697, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine
+  m_EditorClassIdentifier: Assembly-CSharp::interactableMachine2
   popUpText: Press E to interact
-  hasUI: 1
-  subjects:
-  - {fileID: 940423956}
-  locks: 01
-  messages:
-  - Open door
-  - Exit system
+  hasUI: 0
+  Acts:
+  - buttonMsg: Open Door
+    Subject: {fileID: 940423956}
+    successMsg: 'Keycard ACCEPTED '
+    failMsg: ACCESS DENIED KEYCARD REQUIRED
+    isLocked: 1
+    ScriptEventOnExit: {fileID: 0}
+  - buttonMsg: Exit System
+    Subject: {fileID: 0}
+    successMsg: 
+    failMsg: 
+    isLocked: 0
+    ScriptEventOnExit: {fileID: 0}
+  SecondaryActs: []
 --- !u!1001 &468072491
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8635,7 +8643,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4407376199096997079, guid: c3ff4f2ff167c2647bda04f26c45132d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 467483611}
+      addedObject: {fileID: 467483616}
   m_SourcePrefab: {fileID: 100100000, guid: c3ff4f2ff167c2647bda04f26c45132d, type: 3}
 --- !u!1001 &510949836
 PrefabInstance:
