@@ -50,6 +50,10 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Animator attackAnimator;
     [SerializeField] private string attackTrigger = "Attack";
 
+    [Header("Animation")]
+    [Tooltip("Plays every animation this many times faster. Does NOT change how fast the zombie moves (that's the NavMeshAgent Speed).")]
+    [SerializeField, Range(0.1f, 5f)] private float animationSpeed = 2.5f;
+
     private Coroutine _attackRoutine;
 
 
@@ -67,6 +71,12 @@ public class EnemyController : MonoBehaviour
 
         if (attackAnimator == null)
             attackAnimator = _animator;
+
+        // The NavMeshAgent does the moving. With root motion on, faster
+        // animations would also move the zombie faster, so keep it off.
+        if (_animator != null) _animator.applyRootMotion = false;
+        if (attackAnimator != null) attackAnimator.applyRootMotion = false;
+        ApplyAnimationSpeed();
 
         if (player == null)
         {
@@ -100,6 +110,15 @@ public class EnemyController : MonoBehaviour
     {
         if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             _agent.isStopped = false;
+    }
+
+    // Distance on the ground only, so the player's pivot height doesn't
+    // push them out of attack range.
+    private float FlatDistanceToPlayer()
+    {
+        Vector3 offset = player.position - transform.position;
+        offset.y = 0f;
+        return offset.magnitude;
     }
 
     private void Update()
@@ -153,7 +172,9 @@ public class EnemyController : MonoBehaviour
         _attackRoutine = null;
         _isWaiting = false;
         _agent.isStopped = false;
-        _agent.stoppingDistance = chaseStopDistance;
+        // Must stop INSIDE attack range, or the zombie halts just out of reach
+        // and never attacks (chaseStopDistance 1.5 > attackRange 1.2 did exactly that).
+        _agent.stoppingDistance = Mathf.Min(chaseStopDistance, attackRange * 0.8f);
         _state = State.Chase;
     }
 
@@ -222,9 +243,7 @@ public class EnemyController : MonoBehaviour
     {
         _agent.SetDestination(player.position);
 
-        float distanceToPlayer = Vector3.Distance(
-            transform.position,
-            player.position);
+        float distanceToPlayer = FlatDistanceToPlayer();
 
         if (distanceToPlayer <= attackRange)
         {
@@ -252,9 +271,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        float distanceToPlayer = Vector3.Distance(
-            transform.position,
-            player.position);
+        float distanceToPlayer = FlatDistanceToPlayer();
 
         if (distanceToPlayer > attackRange)
         {
@@ -274,30 +291,25 @@ public class EnemyController : MonoBehaviour
     {
         while (player != null &&
                _state == State.Attacking &&
-               Vector3.Distance(transform.position, player.position)
-                   <= attackRange)
+               FlatDistanceToPlayer() <= attackRange)
         {
-            ControlVitals vitals =
-                player.GetComponentInParent<ControlVitals>();
+            if (attackAnimator != null)
+                attackAnimator.SetTrigger(attackTrigger);
 
-            if (vitals == null)
+            // The swing plays faster, so land the hit sooner to match it.
+            yield return new WaitForSeconds(attackDamageDelay / Mathf.Max(animationSpeed, 0.01f));
+
+            if (player != null && FlatDistanceToPlayer() <= attackRange)
             {
-                Debug.LogWarning(
-                    "The player does not have a ControlVitals component.",
-                    player);
-
-                break;
-            }
-
-            attackAnimator.SetTrigger(attackTrigger);
-
-            yield return new WaitForSeconds(attackDamageDelay);
-
-            if (player != null &&
-                Vector3.Distance(transform.position, player.position)
-                    <= attackRange)
-            {
-                vitals.TakeDamage(attackDamage);
+                // ControlVitals only forwards to GameManager, and the player
+                // prefab doesn't have it, so fall back to GameManager directly.
+                ControlVitals vitals = player.GetComponentInParent<ControlVitals>();
+                if (vitals != null)
+                    vitals.TakeDamage(attackDamage);
+                else if (GameManager.Instance != null)
+                    GameManager.Instance.TakeDamage(attackDamage);
+                else
+                    Debug.LogWarning("Enemy hit the player but there is no GameManager in the scene.", this);
             }
 
             yield return new WaitForSeconds(attackCooldown);
@@ -369,8 +381,16 @@ public class EnemyController : MonoBehaviour
 
     // ---------- Animation ----------
 
+    private void ApplyAnimationSpeed()
+    {
+        if (_animator != null) _animator.speed = animationSpeed;
+        if (attackAnimator != null) attackAnimator.speed = animationSpeed;
+    }
+
     private void UpdateAnimations()
     {
+        ApplyAnimationSpeed(); // so changing it in the Inspector during Play updates live
+
         bool isWalking = _agent.velocity.sqrMagnitude > 0.01f;
         _animator.SetBool(IsWalkingHash, isWalking);
     }
