@@ -23935,7 +23935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a75b27cd831100e42bf5e4e5e6ebc4dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpscareTrigger
-  jumpscareVideo: {fileID: 0}
+  jumpscareVideo: {fileID: 32900000, guid: b49b6a48f20240b41bfbefb33422d0d1, type: 3}
   mainMenuScene: MainMenu
   volume: 1
   extraWaitAfterVideo: 0.25
@@ -23955,8 +23955,8 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 1
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 9.999999, y: 2, z: 10}
