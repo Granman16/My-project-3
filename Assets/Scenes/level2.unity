@@ -2392,67 +2392,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1666834631}
   m_SourcePrefab: {fileID: 100100000, guid: 26d7e4ea54b9fa64eaf074b41f1e4e0e, type: 3}
---- !u!1001 &234430753
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1451754458420322, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_Name
-      value: Skybox Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -5.49326
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -13.75685
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.059312508
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.031470656
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.88136345
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.46764314
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -55.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -187.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4063029429313998, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 45369384228008450, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
-      propertyPath: m_CustomSkybox
-      value: 
-      objectReference: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ebbd32dcb8045dc4f82118fac564ad52, type: 3}
 --- !u!1 &241142486
 GameObject:
   m_ObjectHideFlags: 0
@@ -6189,7 +6128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9123167291267816267, guid: 590b0a5a8ed16124988e51be2f4c4beb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19755,7 +19694,6 @@ SceneRoots:
   - {fileID: 1522427161}
   - {fileID: 1276148452}
   - {fileID: 1999941661}
-  - {fileID: 234430753}
   - {fileID: 778792966}
   - {fileID: 1257423291}
   - {fileID: 723149401}
